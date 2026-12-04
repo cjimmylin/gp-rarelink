@@ -112,10 +112,12 @@ def score(reference: dict[str, str], labels: dict[str, dict[str, str]], capped: 
     out["pairs"] = {f"{a}-{b}": sum((labels[a][c] != "supported") == (labels[b][c] != "supported") for c in reference)
                     for a, b in combinations(done, 2)}
     if len(done) >= 3:
-        out["majority_of_the_finished_raters_vs_reference"] = {
-            "claims": len(reference),
-            "agrees": sum((sum(labels[r][c] != "supported" for r in done) * 2 > len(done)) == (reference[c] == "unsupported") for c in reference),
-            "ties": sum(sum(labels[r][c] != "supported" for r in done) * 2 == len(done) for c in reference)}
+        votes = {c: sum(labels[r][c] != "supported" for r in done) for c in reference}
+        tie = {c: votes[c] * 2 == len(done) for c in reference}
+        agree = {c: not tie[c] and (votes[c] * 2 > len(done)) == (reference[c] == "unsupported") for c in reference}
+        out["majority_of_the_finished_raters_vs_reference"] = {      # a tie is neither agreement nor disagreement
+            "claims": len(reference), "agrees": sum(agree.values()), "ties": sum(tie.values()),
+            "disagrees": sum(1 for c in reference if not tie[c] and not agree[c])}
     return out
 
 

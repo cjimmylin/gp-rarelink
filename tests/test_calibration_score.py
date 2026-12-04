@@ -52,7 +52,13 @@ def test_majority_of_the_others_leaves_the_rater_out():
     assert res["raters"]["R4"]["agrees_with_majority_of_the_others"] == {"claims_with_a_majority": 40, "agrees": 0}
     assert res["raters"]["R1"]["agrees_with_majority_of_the_others"]["agrees"] == 40
     assert res["pairs"]["R1-R2"] == 40 and res["pairs"]["R1-R4"] == 0
-    assert res["majority_of_the_finished_raters_vs_reference"] == {"claims": 40, "agrees": 40, "ties": 0}
+    assert res["majority_of_the_finished_raters_vs_reference"] == {"claims": 40, "agrees": 40, "ties": 0, "disagrees": 0}
+
+
+def test_majority_ties_are_not_counted_as_agreement():
+    a, b = labels(20, 20), labels(0, 0)          # two raters who disagree on every claim: all 40 are ties
+    res = score(REF, {"R1": a, "R2": labels(20, 20), "R3": b, "R4": labels(0, 0)})
+    assert res["majority_of_the_finished_raters_vs_reference"] == {"claims": 40, "agrees": 0, "ties": 40, "disagrees": 0}
 
 
 def test_sittings_split_on_a_ten_minute_gap():
