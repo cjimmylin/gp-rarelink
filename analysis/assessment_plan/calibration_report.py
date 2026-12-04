@@ -97,7 +97,7 @@ def main() -> int:
         mp = json.loads((PRIV / "raters" / r / "map.json").read_text())
         labels[r] = {mp[k]: v["rating"] for k, v in docs.items()}
         notes[r] = {mp[k]: v.get("note", "") for k, v in docs.items()}
-        stamps[r] = [v["updated_at"] for v in docs.values()]
+        stamps[r] = [v["updated_at"] for v in docs.values() if v.get("updated_at")]      # none when sent as text
     R = list(labels)
     claims = sorted(ref)
     uns = [c for c in claims if ref[c] == "unsupported"]
@@ -115,7 +115,7 @@ def main() -> int:
         per.append({"r": r, "name": name[r], "caught": caught, "strict": strict, "passed": passed, "agree": agree,
                     "kappa": kappa([flag[r][c] for c in claims], [refb[c] for c in claims]),
                     "dist": Counter(labels[r][c] for c in claims), "floor": caught >= FLOOR[0] and passed >= FLOOR[1],
-                    "min": minutes(stamps[r]), "notes": sum(1 for c in claims if notes[r][c].strip())})
+                    "min": minutes(stamps[r]) if stamps[r] else None, "astext": not stamps[r], "notes": sum(1 for c in claims if notes[r][c].strip())})
 
     # ---- per-claim disagreement
     nflag = {c: sum(flag[r][c] for r in R) for c in claims}
@@ -201,8 +201,12 @@ Quote not in paper or Can't verify; a claim you labelled supported is <i>passed<
         d = p["dist"]
         H.append(f"<tr><td>{e(p['name'])} ({p['r']})</td><td>{p['caught']}</td><td>{p['strict']}</td><td>{p['passed']}</td><td>{p['agree']}</td>"
                  f"<td>{p['kappa']:.2f}</td><td>{d['supported']} / {d['unsupported']} / {d['span_not_found']} / {d['cannot_verify']}</td>"
-                 f"<td>{p['notes']}</td><td>{p['min']:.0f}</td><td>{'met' if p['floor'] else 'not met'}</td></tr>")
+                 f"<td>{p['notes']}</td><td>{'n/a*' if p['min'] is None else format(p['min'], '.0f')}</td><td>{'met' if p['floor'] else 'not met'}</td></tr>")
     H.append("</table>")
+    astext = [name[p["r"]] for p in per if p["astext"]]
+    if astext:
+        H.append(f"<p class='meta'>* {', '.join(astext)}: ratings sent by e-mail as the page's \"Copy all ratings as text\" export, not saved to the page's store, so there are no time stamps. "
+                 "Check with the rater that this is the complete, final set.</p>")
     H.append('<figure><img src="fig_scatter.png" style="width:62%"><figcaption>Figure 1. Each rater by supported claims passed and unsupported claims caught. The shaded corner is the floor.</figcaption></figure>')
 
     H.append("<h3>Agreement between raters</h3><p>Cohen's kappa for each pair on the 40 claims (supported vs not). Values under 0.4 mean the two read the claims quite differently.</p><table><tr><th></th>"
