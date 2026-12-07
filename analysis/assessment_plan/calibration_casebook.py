@@ -51,6 +51,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--snapshot", required=True)
     ap.add_argument("--date", required=True)
+    ap.add_argument("--group-exclude", nargs="*", default=[], metavar="R8",
+                    help="raters left out of the group copy (their column, the tallies and claims only they disputed); the facilitator copy keeps them")
     a = ap.parse_args()
     out = PRIV / "casebook"
     pts = json.loads((out / "discussion_points.json").read_text())
@@ -80,11 +82,14 @@ def main() -> int:
             data = json.loads(re.search(r"const DATA = (\{.*?\});\s*\n", html_, re.S).group(1))
             page = {mp[c["id"]]: c for c in data["claims"]}
     flag = lambda l: l != "supported"
-    cases = [c for c in ref if any(flag(lab[c][r]) != (ref[c] != "supported") for r in R)]
+    differs = lambda c, rs: any(flag(lab[c][r]) != (ref[c] != "supported") for r in rs)
+    RG = [r for r in R if r not in a.group_exclude]
+    cases = [c for c in ref if differs(c, R)]
     missing = sorted((r for r in people if r not in R), key=lambda x: int(x[1:]))
     themes = pts["themes"]
-    order = sorted(cases, key=lambda c: (pts["cases"][c][0], -sum(flag(lab[c][r]) != (ref[c] != "supported") for r in R), c))
-    letters = R[:]
+    def ordered(cs, rs):
+        return sorted(cs, key=lambda c: (pts["cases"][c][0], -sum(flag(lab[c][r]) != (ref[c] != "supported") for r in rs), c))
+    letters = RG[:]
     random.Random(f"{a.date}:letters").shuffle(letters)
     letter = {r: f"Rater {chr(65 + i)}" for i, r in enumerate(letters)}
 
@@ -105,19 +110,24 @@ tr.dis td { background: #f8e3e3; } .point { border: 1px solid #2c5a86; backgroun
 
     def build(group: bool) -> str:
         who = (lambda r: letter[r]) if group else (lambda r: name[r])
+        R_ = RG if group else R
+        cases_ = [c for c in cases if differs(c, R_)]
+        order = ordered(cases_, R_)
 
         def say(t: str) -> str:
             if group:
                 t = t.replace("Your note:", "The reference note:").replace("your note", "the reference note").replace("You labelled", "The reference label is")
                 t = t.replace("agreed with you", "agreed with the reference label").replace("from you", "from the reference label")
                 for r in R:
+                    if r not in letter:
+                        continue
                     t = t.replace(f"{name[r]}'s", f"{letter[r]}'s").replace(name[r], letter[r])
             return t
 
         H = []
         title = "Calibration casebook" + (" (group copy)" if group else " (facilitator copy)")
-        H.append(f"<h1>{title}</h1><p class='meta'>GP-RareLink audit calibration (D-55). {len(cases)} of the 40 calibration claims on which at least one rater's label differs from the reference label. "
-                 f"Built {a.date} from the ratings read on {a.snapshot.removeprefix('snapshots_')} (unchanged since); {len(R)} of {len(people)} raters finished. Private: shows the calibration claims, their reference labels and paper passages. "
+        H.append(f"<h1>{title}</h1><p class='meta'>GP-RareLink audit calibration (D-55). {len(cases_)} of the 40 calibration claims on which at least one rater's label differs from the reference label. "
+                 f"Built {a.date} from the ratings read on {a.snapshot.removeprefix('snapshots_')} (unchanged since); {len(R_)} of {len(people)} raters finished. Private: shows the calibration claims, their reference labels and paper passages. "
                  + ("Raters appear as letters; each rater can be told their own letter." if group else "Names the raters; not for circulation.") + "</p>")
         if not group and missing:
             H.append(f"<p class='meta'><b>Not yet rated:</b> {', '.join(name[r] for r in missing)}. The group copy shows the reference labels, so it should not reach them before they rate, unless they are not taking part.</p>")
@@ -133,22 +143,24 @@ tr.dis td { background: #f8e3e3; } .point { border: 1px solid #2c5a86; backgroun
 <tr><td>Can't verify</td><td>You cannot tell from the quote and the paper (counted with unsupported).</td></tr></table>
 <h2>The questions these claims turn on</h2><table><tr><th>Theme</th><th>Question</th><th>Claims</th></tr>""")
         for k, (t, desc) in themes.items():
-            n = sum(1 for c in cases if pts["cases"][c][0] == k)
+            n = sum(1 for c in cases_ if pts["cases"][c][0] == k)
             if n:
                 H.append(f"<tr><td><b>{k}. {e(t)}</b></td><td>{e(desc)}</td><td>{n}</td></tr>")
         H.append("</table><h2>Index</h2><table><tr><th>Page</th><th>Claim</th><th>Theme</th><th>Disease</th><th>Field</th><th>Reference</th><th>Raters agreeing</th></tr>")
         for i, c in enumerate(order, 1):
             p = page[c]
-            agree = sum(flag(lab[c][r]) == (ref[c] != "supported") for r in R)
+            agree = sum(flag(lab[c][r]) == (ref[c] != "supported") for r in R_)
             H.append(f"<tr><td>{i}</td><td>{c}</td><td>{pts['cases'][c][0]}</td><td>{e(p['stratum'])}</td><td>{e(p['field'])}</td>"
-                     f"<td class='{'uns' if ref[c] != 'supported' else 'sup'}'>{LABEL[ref[c]]}</td><td>{agree} of {len(R)}</td></tr>")
+                     f"<td class='{'uns' if ref[c] != 'supported' else 'sup'}'>{LABEL[ref[c]]}</td><td>{agree} of {len(R_)}</td></tr>")
         H.append("</table>")
 
         for i, c in enumerate(order, 1):
             p, row = page[c], rows[c]
-            th, point = pts["cases"][c]
+            th, point = pts["cases"][c][:2]
+            if group and c in pts.get("group_text", {}):
+                point = pts["group_text"][c]
             is_check = point.startswith("check:")
-            agree = sum(flag(lab[c][r]) == (ref[c] != "supported") for r in R)
+            agree = sum(flag(lab[c][r]) == (ref[c] != "supported") for r in R_)
             H.append(f"<div class='case'><div class='theme'>{i}. Theme {th}: {e(themes[th][0])}</div><h2>{c} · {e(p['stratum'])}, PMID {e(p['pmid'])}</h2>")
             H.append(f"<table class='kv'><tr><td>Person</td><td>{e(p['person'])}</td></tr>"
                      f"<tr><td>About</td><td>{e(p['about_kind'])}{': ' + e(p['about']) if p['about'] else ''}</td></tr>"
@@ -165,8 +177,8 @@ tr.dis td { background: #f8e3e3; } .point { border: 1px solid #2c5a86; backgroun
             refcls = "uns" if ref[c] != "supported" else "sup"
             H.append(f"<table style='margin-top:6px'><tr><th style='width:118px'>{'Reference label' if group else 'Your label'}</th><td><span class='{refcls}'>{LABEL[ref[c]]}</span>"
                      f"{(' — ' + e(pi_note.get(c, ''))) if pi_note.get(c, '').strip() else ''}</td></tr></table>")
-            H.append(f"<div class='tally'>{agree} of {len(R)} raters agree with {'the reference' if group else 'your'} label</div><table><tr><th style='width:118px'>Rater</th><th style='width:120px'>Label</th><th>Note</th></tr>")
-            for r in (sorted(R, key=lambda x: letter[x]) if group else R):
+            H.append(f"<div class='tally'>{agree} of {len(R_)} raters agree with {'the reference' if group else 'your'} label</div><table><tr><th style='width:118px'>Rater</th><th style='width:120px'>Label</th><th>Note</th></tr>")
+            for r in (sorted(R_, key=lambda x: letter[x]) if group else R_):
                 l = lab[c][r]
                 dis = flag(l) != (ref[c] != "supported")
                 H.append(f"<tr class='{'dis' if dis else ''}'><td>{e(who(r))}</td><td class='{'sup' if l == 'supported' else 'uns'}'>{LABEL[l]}</td><td>{e(say(note[c][r]) if group else note[c][r])}</td></tr>")
@@ -179,13 +191,14 @@ tr.dis td { background: #f8e3e3; } .point { border: 1px solid #2c5a86; backgroun
             H.append("</div>")
         if not group:
             H.append("<div class='case'><h2>Key to the group copy's letters</h2><table><tr><th>Letter</th><th>Rater</th></tr>"
-                     + "".join(f"<tr><td>{letter[r]}</td><td>{e(name[r])} ({r})</td></tr>" for r in sorted(R, key=lambda x: letter[x]))
+                     + "".join(f"<tr><td>{letter[r]}</td><td>{e(name[r])} ({r})</td></tr>" for r in sorted(RG, key=lambda x: letter[x]))
+                     + "".join(f"<tr><td>not in the group copy</td><td>{e(name[r])} ({r})</td></tr>" for r in a.group_exclude)
                      + "</table><p class='meta'>Tell each rater their own letter privately if you want them to find their answers in the group copy.</p></div>")
         return f"<!doctype html><html><head><meta charset='utf-8'><title>{title}</title><style>{css}</style></head><body>{''.join(H)}</body></html>"
 
     (out / "casebook_facilitator.html").write_text(build(False), encoding="utf-8")
     (out / "casebook_group.html").write_text(build(True), encoding="utf-8")
-    print(json.dumps({"cases": len(cases), "raters": [name[r] for r in R], "checks": sum(1 for c in cases if pts["cases"][c][1].startswith("check:"))}))
+    print(json.dumps({"cases": len(cases), "group_cases": sum(1 for c in cases if differs(c, RG)), "group_raters": [name[r] for r in RG], "raters": [name[r] for r in R], "checks": sum(1 for c in cases if pts["cases"][c][1].startswith("check:"))}))
     return 0
 
 
