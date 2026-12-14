@@ -72,11 +72,14 @@ CHECK = "evidence_check_v1"
 #   1.4 (2026-12-14, HA20) adds tables coded 1 and 0: where a column that names a feature holds nothing but 1s and
 #       0s, "1" shows it present and "0" absent, with the header line and the person's whole row quoted. It only
 #       relaxes 1.3, and the claims it concerns go through a repair round (so a new check), so every 1.3 verdict stands.
-RULES = "1.4"
+#   1.5 (2026-12-14, Danon) adds arrows beside a measurement: in a table of measurements "↑" shows the value raised above
+#       its reference range and "↓" reduced below it, with the header line, the row label and the person's cell quoted. It only
+#       relaxes 1.4, and the claims it concerns go through a repair round (so a new check), so every 1.4 verdict stands.
+RULES = "1.5"
 
 
 def verdict_stands(chunk_rules: str, verdict: str, relative: bool) -> bool:
-    if chunk_rules in (RULES, "1.2", "1.3"):
+    if chunk_rules in (RULES, "1.2", "1.3", "1.4"):
         return True
     if chunk_rules == "1.1":
         return not (relative and verdict == "supported")
