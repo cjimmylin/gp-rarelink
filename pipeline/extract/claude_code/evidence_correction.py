@@ -242,7 +242,7 @@ def cmd_apply(a) -> int:
                     why = f"new_value {new_value!r} not allowed for this field"
                 if why is None and new_value in (None, "", "not reported"):
                     why = "revise to an empty value: use withdraw"
-        if why is None and act != "withdraw" and who not in WHO:
+        if why is None and act in ("complete", "revise") and who not in WHO:
             why = f"who {who!r} not allowed"
         if why is None and act in ("revise", "withdraw") and not reason:
             why = "no reason given"
@@ -296,7 +296,7 @@ def cmd_apply(a) -> int:
             out_docs[cl["pmid"]]["tables"][cl["table"]][int(cl["row"])][cl["field"]] = empty_for(empties, schema, cl["table"], cl["field"])
             withdrawn[key].add(cl["field"])
         if cl["field"] == "status":
-            status_who[key] = d["who"] if d["action"] != "withdraw" else None
+            status_who[key] = d["who"] if d["action"] in ("complete", "revise") else None   # a kept status keeps its evidence basis
         new_quotes = d["quotes"] if d["action"] in ("complete", "revise") else ([] if d["action"] == "withdraw" else old_quotes)
         c[d["action"]] += 1
         log.append({"claim_id": cid, "pmid": cl["pmid"], "table": cl["table"], "row": cl["row"], "field": cl["field"],

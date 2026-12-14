@@ -56,7 +56,7 @@ Never add a value for a field that is empty, and never add a row. A wrong value 
 Columns: `claim_id`, `action`, `new_value`, `quotes`, `who`, `reason`.
 - `new_value`: JSON, only for `revise`; empty otherwise.
 - `quotes`: a JSON list of strings for `complete` and `revise`; empty for `keep` and `withdraw`. To give a claim exactly the same quotes as an earlier claim in your file, write `=` and that claim's id (for example `=C000123`) in place of the list.
-- `who`: how the final quotes show who they are about. Exactly one of `label` (a quote carries the person's label, row or column), `only_person` (the paper describes one person and a quote refers to them), `group` (a named group plus a quote showing membership), `paper` (publications rows). Empty for `withdraw`.
+- `who`: how the final quotes show who they are about. Exactly one of `label` (a quote carries the person's label, row or column), `only_person` (the paper describes one person and a quote refers to them), `group` (a named group plus a quote showing membership), `paper` (publications rows). Empty for `keep` and `withdraw`.
 - `reason`: at most 20 words, required for `revise` and `withdraw`. Begin a `withdraw` reason with one of: `other_person`, `general_statement`, `not_stated`, `contradicted`, `undefined_symbol`, `stacked_cell`, `hedged_absence`.
 - One row for every claim, in the order of the claims file.
 
