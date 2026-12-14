@@ -44,7 +44,7 @@ Step 2 can only lower a verdict. If the paper supports the value but the quotes 
 
 ## Rules
 - Use only the claims file and the paper. Nothing you remember about the paper, its patients, the gene or the variants. No web search or fetch, no git.
-- Judge every claim on its own row. Do not set a default verdict for a block of claims and list exceptions, and do not let a script assign verdicts. You may use a script only to check that your finished file parses and has every `claim_id`.
+- Judge every claim on its own row. Do not set a default verdict for a block of claims and list exceptions, and do not let a script assign answers or verdicts. To get the CSV quoting right you may write the file with a short script that holds your answers as literal data, one entry per claim, each typed by you; and you may use a script to check that the finished file parses and has every `claim_id`.
 - Be exact, not generous and not harsh: do not fail a claim for a fault the rules do not name, and do not pass one because the paper as a whole supports it.
 
 ## Output: one CSV file at the path given in your task

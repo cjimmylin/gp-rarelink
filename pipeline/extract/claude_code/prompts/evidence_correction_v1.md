@@ -48,7 +48,7 @@ Never add a value for a field that is empty, and never add a row. A wrong value 
 
 ## How to work
 - Read the whole paper once before you judge anything, tables, legends and supplement included.
-- Then go through the claims in order. Decide each claim on its own evidence. Do not set a default action for a block of claims and list exceptions, and do not let a script choose actions or build quotes. You may use a script only to check your finished file (that it parses, that every `claim_id` is present, that each quote occurs in the paper).
+- Then go through the claims in order. Decide each claim on its own evidence. Do not set a default action for a block of claims and list exceptions, and do not let a script choose actions or work out quotes. To get the CSV quoting right you may write the file with a short script that holds your decisions as literal data, one entry per claim, each typed by you; and you may use a script to check the finished file (that it parses, that every `claim_id` is present, that each quote occurs in the paper).
 - Use only the paper and the claims file. Nothing you remember about the paper, its patients, the gene or the variants. No web search or fetch, no git.
 - Prefer `withdraw` to a strained argument. "Not reported" is a valid result.
 
