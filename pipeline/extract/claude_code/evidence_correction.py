@@ -59,12 +59,24 @@ WITHDRAW_CODES = ("other_person", "general_statement", "not_stated", "contradict
 CONTEXT_FIELD = {"phenotypic_features": "feature_text_as_stated", "phenotype_checklist": "checklist_feature",
                  "variants": "variant_original_string"}
 CHECK = "evidence_check_v1"
-# Revision of the check instructions. 1.1 (2026-12-14, Tangier pilot) only relaxed 1.0: the paper's one index
-# patient may be called "the patient"; a relation identifies a relative; "+" under a named column is observed;
-# a normal finding supports the excluded abnormality's feature text. So a 1.0 "supported" stands, and every
-# other 1.0 verdict is judged again.
-RULES = "1.1"
-STANDS_FROM = {"1.0": ("supported",)}
+# Revision of the check instructions.
+#   1.1 (2026-12-14, Tangier pilot) only relaxed 1.0: the paper's one index patient may be called "the patient"; a
+#       relation identifies a relative; "+" under a named column is observed; a normal finding supports the excluded
+#       abnormality's feature text. So a 1.0 "supported" stands under 1.1, and every other 1.0 verdict is judged again.
+#   1.2 (2026-12-14, same pilot) is stricter than 1.1 for one group: variant-row claims about a person who is not
+#       a proband (relatives above all). The pilot's readers had passed relatives' variant fields on quotes about the patient's
+#       own testing. A 1.0 or 1.1 "supported" for such a claim is judged again; for everyone else 1.1 verdicts stand.
+RULES = "1.2"
+
+
+def verdict_stands(chunk_rules: str, verdict: str, relative: bool) -> bool:
+    if chunk_rules == RULES:
+        return True
+    if chunk_rules == "1.1":
+        return not (relative and verdict == "supported")
+    if chunk_rules == "1.0":
+        return verdict == "supported" and not relative
+    return False
 
 
 def run_dir(disease: str, run_id: str) -> Path:
@@ -441,8 +453,19 @@ def current_claims(disease: str, run_id: str) -> list[dict]:
         for new_i, old_i in enumerate(kept):
             old_row[(pmid, t, new_i)] = old_i
     out = load_claims(rd)
+    proband = {}
+    for f in sorted((rd / "per_paper").glob("*.json")):
+        for r in (json.loads(f.read_text()).get("tables") or {}).get("individuals") or []:
+            if isinstance(r, dict):
+                proband[(f.stem, cell_value(r, "individual_label_in_paper"))] = cell_value(r, "is_proband") is True
+    docs = {f.stem: json.loads(f.read_text()) for f in sorted((rd / "per_paper").glob("*.json"))}
     for cl in out:
         cl["run_claim_id"] = cl["claim_id"]
+        rows_ = (docs[cl["pmid"]].get("tables") or {}).get(cl["table"]) or []
+        rec = rows_[int(cl["row"])] if int(cl["row"]) < len(rows_) else {}
+        label = cell_value(rec, "individual_label_in_paper")
+        # a variant-row claim about someone the extraction did not record as a proband (relatives above all)
+        cl["relative"] = cl["table"] == "variants" and not proband.get((cl["pmid"], label), False)
         key = (cl["pmid"], cl["table"], old_row.get((cl["pmid"], cl["table"], int(cl["row"]))), cl["field"])
         cl["source_claim_id"] = src_id.get(key, "")
         cl["hash"] = evidence_hash(cl["value"], cl["span"])
@@ -479,7 +502,7 @@ def accepted(cl: dict, manifest: dict, rows: dict):
         if ch["claims"].get(sid) != cl["hash"]:
             continue
         g = rows[ch["chunk"]].get(sid)
-        if g and (ch["rules"] == RULES or g["verdict"] in STANDS_FROM.get(ch["rules"], ())):
+        if g and verdict_stands(ch["rules"], g["verdict"], cl["relative"]):
             return g
     return None
 
