@@ -63,6 +63,12 @@ def main():
         if f.exists():
             left[run] = sum(1 for r in csv.DictReader(f.open(newline="")) if (r.get("span") or "").strip())
     est = {run: n * share_reviewed * per_claim for run, n in left.items()}
+    prepped = {}
+    for run in left:  # a run that has been prepared gives its real number of claims to review
+        f = ROOT / "data/extracted" / run.split("-", 1)[1] / f"ec1-{run}" / "evidence_correction_prep.json"
+        if f.exists():
+            prepped[run] = json.loads(f.read_text())["claims_to_review"]
+            est[run] = prepped[run] * per_claim
     danon = est.get("pv1-danon", 0); free = sum(v for k, v in est.items() if k != "pv1-danon")
 
     w(f"# Evidence-correction round (D-56): five of the six registered runs")
@@ -182,10 +188,11 @@ def main():
     w("")
     w("**What is left and what it would cost at that rate:**")
     w("")
-    w("| Run not yet corrected | Claims with a quote | Estimate |")
-    w("|---|---|---|")
+    w("| Run not yet corrected | Claims with a quote | Claims to review | Estimate |")
+    w("|---|---|---|---|")
     for run, n in left.items():
-        w(f"| `{run}` | {n:,} | ${est[run]:,.0f} |")
+        rv = f"{prepped[run]:,} (prepared)" if run in prepped else f"about {n * share_reviewed:,.0f}"
+        w(f"| `{run}` | {n:,} | {rv} | ${est[run]:,.0f} |")
     w("")
     w(f"By the counter's rate, Danon would be about ${danon * delta / spend:,.0f} (total about ${delta + danon * delta / spend:,.0f}) and the "
       f"free-copy batches about ${free * delta / spend:,.0f} more (about ${delta + (danon + free) * delta / spend:,.0f} in all). By the transcript estimate: "

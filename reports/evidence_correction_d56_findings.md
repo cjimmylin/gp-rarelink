@@ -78,22 +78,22 @@ Estimated from helper transcripts (weights in `helper_costs.py`); not a billing 
 
 **What is left and what it would cost at that rate:**
 
-| Run not yet corrected | Claims with a quote | Estimate |
-|---|---|---|
-| `pv1-danon` | 48,682 | $333 |
-| `pv1a-tangier` | 4,483 | $31 |
-| `pv1a2-tangier` | 6,946 | $48 |
-| `pv1a-lad1` | 2,454 | $17 |
-| `pv1a2-lad1` | 3,188 | $22 |
-| `pv1a-ssadh` | 1,092 | $7 |
-| `pv1a2-ssadh` | 6,020 | $41 |
-| `pv1a-axd` | 781 | $5 |
-| `pv1a2-axd` | 17,253 | $118 |
-| `pv1a-ha20` | 189 | $1 |
-| `pv1a2-ha20` | 697 | $5 |
-| `pv1a2-danon` | 2,509 | $17 |
+| Run not yet corrected | Claims with a quote | Claims to review | Estimate |
+|---|---|---|---|
+| `pv1-danon` | 48,682 | 17,963 (prepared) | $383 |
+| `pv1a-tangier` | 4,483 | about 1,440 | $31 |
+| `pv1a2-tangier` | 6,946 | about 2,231 | $48 |
+| `pv1a-lad1` | 2,454 | about 788 | $17 |
+| `pv1a2-lad1` | 3,188 | about 1,024 | $22 |
+| `pv1a-ssadh` | 1,092 | about 351 | $7 |
+| `pv1a2-ssadh` | 6,020 | about 1,934 | $41 |
+| `pv1a-axd` | 781 | about 251 | $5 |
+| `pv1a2-axd` | 17,253 | about 5,542 | $118 |
+| `pv1a-ha20` | 189 | about 61 | $1 |
+| `pv1a2-ha20` | 697 | about 224 | $5 |
+| `pv1a2-danon` | 2,509 | about 806 | $17 |
 
-By the counter's rate, Danon would be about $230 (total about $1,140) and the free-copy batches about $215 more (about $1,355 in all). By the transcript estimate: Danon alone: about $333, which would bring the total to about $1,656. Danon and all the free-copy batches: about $646 more, about $1,968 in all. Small batches cost more per claim than this rate suggests, because each helper reads the instructions and the paper whatever the number of claims.
+By the counter's rate, Danon would be about $264 (total about $1,174) and the free-copy batches about $215 more (about $1,389 in all). By the transcript estimate: Danon alone: about $383, which would bring the total to about $1,706. Danon and all the free-copy batches: about $696 more, about $2,018 in all. Small batches cost more per claim than this rate suggests, because each helper reads the instructions and the paper whatever the number of claims.
 
 ## 7. Limits
 
@@ -105,7 +105,7 @@ By the counter's rate, Danon would be about $230 (total about $1,140) and the fr
 
 ## 8. Questions for Jimmy
 
-1. **Spend.** Which measure counts against the $1,500: the session counter ($910 so far) or the transcript estimate ($1,322)? By the counter Danon fits (about $230 more); by the estimate it does not (about $333 more). And are the free-copy batches (about $215 to $312 more) to be corrected in this round?
+1. **Spend.** Which measure counts against the $1,500: the session counter ($910 so far) or the transcript estimate ($1,322)? By the counter Danon fits (about $264 more); by the estimate it does not (about $383 more). And are the free-copy batches (about $215 to $312 more) to be corrected in this round?
 2. **Checklist items.** Does a checklist item count as shown when the paper states only a broader or narrower finding ("fever" for "recurrent fever"; "gastrointestinal lesions" for "GI ulcers or inflammation")? The helpers mostly withdrew these.
 3. **Hedged absence.** Claude's reading of "both lenient" was that a hedged finding counts as observed but a hedged absence does not count as excluded. Confirm or correct.
 4. **Rules 1.3 and 1.4** (merged cells; tables coded 1 and 0) and the choice to take the stricter reading when two check readers disagree: confirm or correct.
