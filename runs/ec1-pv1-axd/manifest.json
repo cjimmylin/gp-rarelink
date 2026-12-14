@@ -1,0 +1,177 @@
+{
+ "run_id": "ec1-pv1-axd",
+ "disease": "axd",
+ "source_run": "pv1-axd",
+ "decision": "D-56 (DECISIONS.md), a pre-registration deviation",
+ "manifest_date": "2026-12-14",
+ "repository_commit_when_written": "f20ccd66a6d09a34b48106ef6a7871e812f1128f",
+ "what_this_is": "The source run's values with their evidence corrected: quotes completed so that they show the value and who it is about, or the value withdrawn. No value was newly extracted. The source run is unchanged.",
+ "served_model": [
+  "claude-opus-5-5"
+ ],
+ "served_model_note": "Every helper of the correction round (all five runs) reported this model in its transcript.",
+ "files": {
+  "pipeline/extract/claude_code/evidence_correction.py": "2eb776284e951e49598c4dd2bb0996b1f1a5329efdb3e9f6cdd95f3bc58f2d63",
+  "pipeline/extract/claude_code/prompts/evidence_correction_v1.md": "9dee79eff7eea5000c8319c9aec2c4c8fe33ba2ea9d0b14019c1ca369fe846b0",
+  "pipeline/extract/claude_code/prompts/evidence_check_v1.md": "6ba0eebeb3527bdd81386621e47b92a6d21cee3e917d0abcc7476e66f646897f",
+  "analysis/evidence_correction/launch/correct_v1.txt": "ec9cf97e4e7121f0c66a0da5c649d20f162fc3462cab70a2dc03d11b82f6df8c",
+  "analysis/evidence_correction/launch/check_v1.txt": "cd9b569bb944c3e97ef23a7ee7c48b760fb192db5fe8d5c48a5cd4d2ba5de4ac"
+ },
+ "note_on_files": "The two instruction files gained rules while the runs were under way (check rules 1.0 to 1.4; DECISIONS.md, D-56). The hashes are of the files as they stood when this manifest was written.",
+ "check_rules": "evidence_check_v1.md (rules 1.3)",
+ "papers_not_corrected": [],
+ "correction": {
+  "claims_reviewed": 14403,
+  "actions": {
+   "keep": 2189,
+   "complete": 12103,
+   "revise": 16,
+   "withdraw": 95,
+   "kept_original": 0
+  },
+  "withdraw_reasons": {
+   "not_stated": 58,
+   "general_statement": 14,
+   "contradicted": 13,
+   "undefined_symbol": 5,
+   "hedged_absence": 5
+  },
+  "script_rules": {
+   "rows_removed:publications": 0,
+   "rows_removed:individuals": 0,
+   "rows_removed:variants": 1,
+   "rows_removed:phenotypic_features": 20,
+   "rows_removed:phenotype_checklist": 0,
+   "evidence_basis_set_from_who": 28,
+   "iso_withdrawn_with_its_text": 6
+  },
+  "quote_chars_median": {
+   "before": 66,
+   "after": 202
+  },
+  "rejected_in_last_round": 0,
+  "missing_in_last_round": 0
+ },
+ "check": {
+  "judged": 14294,
+  "verdicts": {
+   "not_judged": 26328,
+   "supported": 14202,
+   "partially_supported": 83,
+   "unsupported": 9
+  },
+  "not_supported": {
+   "k": 92,
+   "n": 14294,
+   "share": 0.006436,
+   "ci95": [
+    0.005192,
+    0.007888
+   ]
+  },
+  "unsupported_or_not_found": {
+   "k": 9,
+   "n": 14294,
+   "share": 0.00063,
+   "ci95": [
+    0.000288,
+    0.001195
+   ]
+  },
+  "who_not_shown": {
+   "k": 5,
+   "n": 14294,
+   "share": 0.00035,
+   "ci95": [
+    0.000114,
+    0.000816
+   ]
+  },
+  "value_not_shown": {
+   "k": 1,
+   "n": 14294,
+   "share": 7e-05,
+   "ci95": [
+    2e-06,
+    0.00039
+   ]
+  },
+  "misleading_in_paper": {
+   "k": 3,
+   "n": 14294,
+   "share": 0.00021,
+   "ci95": [
+    4.3e-05,
+    0.000613
+   ]
+  },
+  "missing": 0,
+  "note": "These shares are the check's own reading, not an error rate; the human audit measures that."
+ },
+ "consistency": {
+  "first_reading": {
+   "run_id": "ec1-pv1-axd",
+   "groups_judged": 6999,
+   "split_groups": 0,
+   "split_with_same_shared_quotes": 0,
+   "claims_on_the_supported_side_of_those": 0
+  },
+  "final": {
+   "run_id": "ec1-pv1-axd",
+   "groups_judged": 6987,
+   "split_groups": 0,
+   "split_with_same_shared_quotes": 0,
+   "claims_on_the_supported_side_of_those": 0
+  }
+ },
+ "helpers": {
+  "stages": [
+   {
+    "disease": "axd",
+    "run": "pv1",
+    "stage": "check",
+    "helpers": 96,
+    "usd_estimate": 124.67,
+    "usd_per_helper": 1.299,
+    "helpers_that_never_read_the_paper": 0,
+    "helpers_that_wrote_by_script": 93,
+    "helpers_that_read_other_files": 0
+   },
+   {
+    "disease": "axd",
+    "run": "pv1",
+    "stage": "correct",
+    "helpers": 78,
+    "usd_estimate": 130.68,
+    "usd_per_helper": 1.675,
+    "helpers_that_never_read_the_paper": 0,
+    "helpers_that_wrote_by_script": 75,
+    "helpers_that_read_other_files": 0
+   },
+   {
+    "disease": "axd",
+    "run": "pv1",
+    "stage": "correct_r2",
+    "helpers": 14,
+    "usd_estimate": 14.08,
+    "usd_per_helper": 1.006,
+    "helpers_that_never_read_the_paper": 0,
+    "helpers_that_wrote_by_script": 14,
+    "helpers_that_read_other_files": 0
+   },
+   {
+    "disease": "axd",
+    "run": "pv1",
+    "stage": "correct_r8",
+    "helpers": 3,
+    "usd_estimate": 2.37,
+    "usd_per_helper": 0.79,
+    "helpers_that_never_read_the_paper": 0,
+    "helpers_that_wrote_by_script": 3,
+    "helpers_that_read_other_files": 0
+   }
+  ],
+  "usd_estimate": 271.8,
+  "note": "Estimated from helper transcripts with the weights in helper_costs.py; not a billing figure."
+ }
+}
