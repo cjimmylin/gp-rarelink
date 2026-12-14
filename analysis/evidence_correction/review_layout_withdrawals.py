@@ -1,8 +1,10 @@
 """Send back the values a correction helper withdrew only because of how a table is laid out (D-56, rules 1.3).
 
 The independent check never sees a withdrawn value, so a helper that withdraws too much goes unnoticed.
-One case was found by reading the helpers' reasons: tables that print a value once for a block of rows
-(merged cells). Before the merged-cell rule was written, some helpers quoted the printing row and the
+Three cases were found by reading the helpers' reasons: tables that print a value once for a block of rows
+(merged cells), table cells whose text wraps onto the next lines of the converted table, and sentences that
+name no one but stand in the paragraph that describes one patient (one helper quotes the paragraph as an
+unbroken span from the sentence that names the patient; another withdraws). Before the merged-cell rule was written, some helpers quoted the printing row and the
 claim's own row, and others withdrew the value as "not stated". This lists the withdrawals whose reason
 names an empty cell or a missing label, and writes a repair claims file per paper (round 9) so that a
 correction helper looks at them again under the rule. It decides nothing itself: the helper may withdraw
@@ -19,7 +21,7 @@ sys.path.insert(0, str(ROOT))
 from pipeline.extract.claude_code import evidence_correction as ec  # noqa: E402
 
 csv.field_size_limit(sys.maxsize)
-PATTERN = re.compile(r"empty|no (patient |person )?label|unlabel|not labelled|merged|blank|wrap", re.I)
+PATTERN = re.compile(r"empty|no (patient |person )?label|unlabel|not labelled|merged|blank|wrap|names? no (patient|person|one|individual)\b|names nobody|no pronoun", re.I)
 
 
 def main():
@@ -54,8 +56,12 @@ def main():
                                       "\". Look again. Under the merged-cells rule of the instructions, a value printed once for a block "
                                       "of table rows holds for the rows under it; and a cell whose text wraps onto the following "
                                       "line(s) of the converted table belongs to the row it starts in, so quote the row from its "
-                                      "label through the wrapped lines as one unbroken span. If either is the case here, complete "
-                                      "the claim; if not, withdraw it again.")
+                                      "label through the wrapped lines as one unbroken span; and a sentence that names no one, standing "
+                                      "in the paragraph or case section that describes one patient, can be tied to that patient by "
+                                      "quoting one unbroken span of that paragraph from a sentence that names the patient, or that "
+                                      "says \"he\", \"she\" or \"her\" (then also quote the sentence that says who that is), "
+                                      "through the sentence with the finding. If one of these is the case here, complete the "
+                                      "claim; if not, withdraw it again.")
         with (out / f"{pmid}_1.r{ROUND}.csv").open("w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(items[0].keys()))
             w.writeheader(); w.writerows(items)
