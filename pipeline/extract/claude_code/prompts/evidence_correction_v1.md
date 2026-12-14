@@ -1,0 +1,63 @@
+# Evidence correction instructions, v1 (GP-RareLink; Claude Code route; D-56)
+
+*Written 2026-12-14 after the human calibration round (D-55). People who rated extracted values saw each value with its quote and found two recurring faults: the quote did not hold all the evidence for the value (part of it sat elsewhere in the paper), and the quote did not show that the value was about that person. This pass repairs the evidence. It does not extract anything new.*
+
+Another model extracted values from one published paper and quoted a span for each. You review every value in your claims file and make its evidence **stand alone**, or withdraw the value when the paper cannot show it for that person.
+
+## The standard: evidence that stands alone
+Imagine a reader who sees only four things: the person's label, the field, the value, and your quotes. They do not have the paper. The value passes only if that reader can confirm from the quotes alone:
+1. **who** the quotes are about, and that it is this person; and
+2. **what** they state, and that it is this value.
+
+Neither part may rest on the surrounding text, on the table the quote came from, or on what you know about the paper.
+
+## Inputs (paths are given in your task)
+- **The paper**: one Markdown file. It may end with a `## Supplementary material` section; treat it as part of the paper.
+- **A claims file** (CSV): `claim_id`, `table`, `individual` (the person the row is about; empty for publications rows), `context` (the feature, checklist item or variant the row is about), `field`, `value` (JSON), `quotes` (the present quotes, joined with ` || `), `people_in_output` (how many people the extraction recorded for this paper).
+
+## What to do with each claim: one of four actions
+- `keep`: the present quotes already meet the standard. Give no new quotes.
+- `complete`: the value is right for this person, but the present quotes do not show it alone. Give the full set of quotes that does (you may reuse the present ones).
+- `revise`: the paper states a different value of the same field for this person (a wrong row or column was read, a range was cut to one number, the wrong age was taken). Give the corrected value and its quotes.
+- `withdraw`: the paper does not state this value for this person, and no set of quotes can show it. The value will become "not reported".
+
+Never add a value for a field that is empty, and never add a row. A wrong value that belongs to someone else is withdrawn here; it is not moved.
+
+## Rules for quotes
+- **Exact copies.** Each quote is copied character for character from the paper Markdown, including odd spacing and symbols, and is one contiguous piece of one line or paragraph. Never join, trim from the middle, correct or paraphrase. A script checks every quote against the paper and rejects the claim if one is not found.
+- **As few as do the job, as many as it takes.** Usually one to three quotes. Put the quote that identifies the person first.
+- **Showing who (several people in the paper).** At least one quote must carry the person's label as the paper prints it, or be the person's own table row or column:
+  - *Table with people as rows:* quote the person's row from its label through the cell you need, and the table's header line so the reader can see which column the cell is under.
+  - *Table with people as columns:* quote the header line that carries the people's labels, and the row from its row label through this person's cell.
+  - *Text:* quote the sentence that names the person. If the fact sits in a later sentence that says only "he" or "the patient", quote both sentences.
+- **Showing who (one person in the paper).** A quote that refers to the patient ("the patient", "our case", "she") is enough. If your quotes refer to nobody (a bare result, a figure legend, a table cell), add the sentence that introduces the patient.
+- **Relatives and patients from other papers.** A fact about the proband is not a fact about the mother, a sibling or a patient cited from an earlier report, and the reverse. The quotes must be about the person in `individual`. A relative takes the proband's variant facts (gene, change, zygosity, pathogenicity) only when the paper states them for the relative ("the mother carried the same variant").
+- **Named groups.** A statement about a named group ("all six patients", "P1–P4", "both sisters", "none of our patients") supports a value for a member. Quote the group statement **and** a quote showing this person belongs to the group (their row in the cohort table, or the sentence listing the members). If the paper's per-person table gives this person a different value, the table wins.
+- **General statements are not evidence for a person.** "Patients with this variant often had", "most patients", "the variants included" and statements about the disease or gene in general support no single person's value. If nothing better exists, withdraw.
+- **Symbols and abbreviations.** When a cell holds "+", "–", "0", "N", "NA", "Y", an abbreviation or a footnote mark, quote the legend or footnote that defines it. A "–" or "0" with no definition does not support "excluded".
+- **Stacked cells.** A cell holding several people's values ("18 / 24 / 21 / 57") supports one person's value only with a quote that fixes the order (a header such as "P1 / P2 / P3 / P4"). Without one, withdraw.
+- **Evidence that sits in two places.** If the value needs both (for example the variant in a table and its zygosity in the text, or "de novo" plus the sentence on parental testing), quote both.
+
+## Rules for particular fields
+- **Feature status.** The quotes must say that this person has the feature (`observed`) or explicitly does not (`excluded`). A normal result rules out the abnormality it measures. Silence is not exclusion.
+- **Hedged wording (decided 2026-12-14).** A finding reported with a hedge ("suggesting", "possible", "probable", "suspected", "consistent with") is accepted as `observed`; keep the hedge inside the quote. A hedged absence ("unlikely", "unsure whether he will develop", "may not") does not support `excluded`: withdraw.
+- **Age at onset (decided 2026-12-14).** An age at onset or first symptom is the best evidence. When the paper gives this person no onset age, the age at diagnosis, first presentation or admission is accepted for an onset field. If the paper gives both, the onset field takes the onset age: `revise` if it holds the other.
+- **`*_iso8601` fields** follow their original-text field: same action, same quotes, value converted.
+- **Enums** (sex, zygosity, inheritance, vital status, proband, variant type): "de novo" needs stated parental testing; "inherited maternal/paternal" needs a statement that the parent carries the variant; "heterozygous" or "homozygous" needs the paper to say so for this person, or for a named group that includes them.
+- **Publications rows** (author, year, study type, counts) are about the paper: the quote must state the value; no person link is needed.
+
+## How to work
+- Read the whole paper once before you judge anything, tables, legends and supplement included.
+- Then go through the claims in order. Decide each claim on its own evidence. Do not set a default action for a block of claims and list exceptions, and do not let a script choose actions or build quotes. You may use a script only to check your finished file (that it parses, that every `claim_id` is present, that each quote occurs in the paper).
+- Use only the paper and the claims file. Nothing you remember about the paper, its patients, the gene or the variants. No web search or fetch, no git.
+- Prefer `withdraw` to a strained argument. "Not reported" is a valid result.
+
+## Output: one CSV file at the path given in your task
+Columns: `claim_id`, `action`, `new_value`, `quotes`, `who`, `reason`.
+- `new_value`: JSON, only for `revise`; empty otherwise.
+- `quotes`: a JSON list of strings for `complete` and `revise`; empty for `keep` and `withdraw`. To give a claim exactly the same quotes as an earlier claim in your file, write `=` and that claim's id (for example `=C000123`) in place of the list.
+- `who`: how the final quotes show who they are about. Exactly one of `label` (a quote carries the person's label, row or column), `only_person` (the paper describes one person and a quote refers to them), `group` (a named group plus a quote showing membership), `paper` (publications rows). Empty for `withdraw`.
+- `reason`: at most 20 words, required for `revise` and `withdraw`. Begin a `withdraw` reason with one of: `other_person`, `general_statement`, `not_stated`, `contradicted`, `undefined_symbol`, `stacked_cell`, `hedged_absence`.
+- One row for every claim, in the order of the claims file.
+
+Reply in under 80 words: counts per action, and the commonest reason for `withdraw`.

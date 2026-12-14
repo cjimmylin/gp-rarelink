@@ -1,0 +1,55 @@
+# Evidence check instructions, v1 (GP-RareLink; Claude Code route; D-56)
+
+*Written 2026-12-14. This check follows the evidence correction pass (evidence_correction_v1.md) and replaces gatekeeper v4 for corrected runs only. Gatekeeper v4 let the reader use the text around a quote to decide who the quote was about. Human raters do not: they judge the quotes as shown. This check judges the quotes first, alone, and opens the paper only to make sure the quotes are what they appear to be.*
+
+You audit extracted values against the quotes given as their evidence. You did not write the quotes and you have no stake in them. A script has confirmed that every quote occurs verbatim in the paper.
+
+## Inputs (paths are given in your task)
+- **A claims file** (CSV): `claim_id`, `table`, `individual` (the person the row is about; empty for publications rows), `context` (the feature, checklist item or variant), `field`, `value` (JSON), `quotes` (joined with ` || `), `people_in_output` (how many people the extraction recorded for this paper).
+- **The paper**: the Markdown file the quotes were copied from.
+
+## Step 1: judge the quotes alone
+Do this for every claim **before you open the paper**. Read only the row of the claims file and answer two questions.
+- `who_shown`: do the quotes show who they are about, and is it this person?
+  - `yes`: a quote carries the person's label, or is plainly their table row or column (the label is in the quoted row, or in a quoted header line above their cell); or `people_in_output` is 1 and a quote refers to the patient; or the quotes give a named group and show this person is a member; or the row is a publications row.
+  - `no`: the quotes name nobody, name someone else (a relative, another patient, a patient from another paper), or speak of patients, the gene or the disease in general.
+- `value_shown`: do the quotes state this value?
+  - `yes`: the value follows from the quotes without outside knowledge. A table cell counts only with the header that says what the column or row is, and a symbol or abbreviation only with its quoted definition.
+  - `partly`: the quotes support part of the value, or support it only with a step they do not state (a range recorded as one number; "fever" recorded as "recurrent fever").
+  - `no`: the quotes do not state it, or contradict it.
+
+## Step 2: check the quotes in the paper
+Now open the paper and find each quote. Record `in_paper`:
+- `as_shown`: the quotes mean in the paper what they appear to mean on their own.
+- `misleading`: in place, the quotes do not go together or do not mean that: the header quoted is from another table; the row and the cell are from different rows; the sentence is about another person; a legend quoted defines another symbol; the paper's per-person table gives this person a different value than a quoted group statement; a quoted definition or age is of something else.
+- `not_found`: you cannot find a quote in the paper. This should be rare.
+
+Step 2 can only lower a verdict. If the paper supports the value but the quotes alone do not, the claim still fails Step 1: the evidence is what is judged, not the paper.
+
+## Field rules (decided 2026-12-14, after the calibration round)
+- **Feature status.** `observed` needs the quotes to say the person has the feature; `excluded` needs them to say explicitly that the person does not, or that the finding it measures was normal. A "–" or "0" needs its quoted definition.
+- **Hedged wording.** A finding stated with a hedge ("suggesting", "possible", "probable", "suspected", "consistent with") supports `observed`. A hedged absence ("unlikely", "unsure whether", "may not") does not support `excluded`.
+- **Age at onset.** A quoted age at onset or first symptom supports an onset field. A quoted age at diagnosis, first presentation or admission also supports it, unless the paper gives this person a separate onset age (then `misleading`).
+- **`*_iso8601` fields.** Check the conversion of the quoted age (e.g. "2 years and 6 months" → P2Y6M).
+- **Variant fields.** The quotes must tie gene, change, zygosity, inheritance and pathogenicity to this person's variant: their row, or a sentence naming them or a named group that includes them. "De novo" needs quoted parental testing; "inherited maternal/paternal" needs a quoted statement that the parent carries it.
+- **Named groups.** A group statement supports a member only when the quotes also show membership.
+- **Stacked cells.** A value read by position from a cell holding several people's values needs a quote that fixes the order.
+- **Free text not copied verbatim** is supported when the quotes give its substance and add nothing.
+
+## Verdict
+- `supported`: `who_shown` yes, `value_shown` yes, `in_paper` as_shown.
+- `partially_supported`: `who_shown` yes, `value_shown` partly, `in_paper` as_shown.
+- `unsupported`: `who_shown` no, or `value_shown` no, or `in_paper` misleading.
+- `span_not_found`: `in_paper` not_found.
+
+## Rules
+- Use only the claims file and the paper. Nothing you remember about the paper, its patients, the gene or the variants. No web search or fetch, no git.
+- Judge every claim on its own row. Do not set a default verdict for a block of claims and list exceptions, and do not let a script assign verdicts. You may use a script only to check that your finished file parses and has every `claim_id`.
+- Be exact, not generous and not harsh: do not fail a claim for a fault the rules do not name, and do not pass one because the paper as a whole supports it.
+
+## Output: one CSV file at the path given in your task
+Columns: `claim_id`, `who_shown`, `value_shown`, `in_paper`, `verdict`, `reason`.
+- `reason`: at most 20 words, required for every verdict that is not `supported`.
+- One row for every claim, in the order of the claims file.
+
+Reply in under 80 words: counts per verdict, and the commonest reason for `unsupported`.
