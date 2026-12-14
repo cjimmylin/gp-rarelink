@@ -47,8 +47,11 @@ def main():
         out = out_dir / f"{name}.csv"
         t = text.format(PAPER=md / f"{pmid}.md", N=n, CLAIMS=f, OUT=out, SCRATCH=sc / "h" / f"{a.stage}_{name}")
         if a.round:
-            t += ("\nThis is a repair round: the claims file has an extra column, `rejected_because`, saying why your colleague's first row "
-                  "for the claim was rejected (most often a quote that is not an exact copy). Decide each claim afresh.\n")
+            t += ("\nThis is a repair round. The claims file shows each claim's present value and quotes, and has an extra column, "
+                  "`rejected_because`, saying why that evidence was turned down: by the script that checks quotes word for word, or by an "
+                  "independent reader who judged the quotes on their own. Decide each claim afresh under your instructions. Use `complete` "
+                  "with better quotes when the paper can show the value for this person, `revise` when the paper states a different value, "
+                  "and `withdraw` when it cannot be shown. Use `keep` only when you are sure the present quotes already meet the standard.\n")
         (sc / "h" / f"{a.stage}_{name}").mkdir(parents=True, exist_ok=True)
         (launch / f"{name}.txt").write_text(t)
         if not out.exists():
