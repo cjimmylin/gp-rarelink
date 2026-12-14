@@ -66,11 +66,14 @@ CHECK = "evidence_check_v1"
 #   1.2 (2026-12-14, same pilot) is stricter than 1.1 for one group: variant-row claims about a person who is not
 #       a proband (relatives above all). The pilot's readers had passed relatives' variant fields on quotes about the patient's
 #       own testing. A 1.0 or 1.1 "supported" for such a claim is judged again; for everyone else 1.1 verdicts stand.
-RULES = "1.2"
+#   1.3 (2026-12-14, LAD-I) adds merged table cells: a value printed once for a block of rows holds for the rows
+#       under it when the header, the printing row and the claim's own row are quoted. It only relaxes 1.2, and the
+#       claims it concerns get new quotes in a repair round (so a new check), so every 1.2 verdict stands.
+RULES = "1.3"
 
 
 def verdict_stands(chunk_rules: str, verdict: str, relative: bool) -> bool:
-    if chunk_rules == RULES:
+    if chunk_rules in (RULES, "1.2"):
         return True
     if chunk_rules == "1.1":
         return not (relative and verdict == "supported")
