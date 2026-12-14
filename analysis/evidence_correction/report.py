@@ -200,6 +200,9 @@ def main():
       "(\"yes\") let the round continue with Danon and the free-copy batches; Claude then held itself to asking again before the "
       f"transcript estimate passed ${CEILING:,}. It ended at ${spend:,.0f}. Which of the two measures counts is still his to say.")
     w("")
+    w(f"**The account's seven-day limit.** {rd['rate_limit'][0].upper() + rd['rate_limit'][1:]}. So part of the Danon and free-copy work "
+      "ran on overage, which matters for how the grant credits are drawn (D-17).")
+    w("")
     w("## 7. Limits")
     w("")
     w("- **No human has rated the corrected output.** The check is the same model family reading with stricter instructions. In the "
@@ -215,6 +218,12 @@ def main():
       "table says only \"fever\"; \"proximal muscle weakness\" where the paper says only \"myopathy\"; \"left ventricular hypertrophy\" "
       "where it says \"hypertrophic cardiomyopathy\"; a gene symbol for a cited patient where the paper names the gene only in "
       "general; a table abbreviation the legend spells slightly differently. Whether these should stand is a question for Jimmy (§8).")
+    w("- **Case headings.** In one three-case paper (second Alexander batch) two helpers withdrew about 60 values, mostly laboratory "
+      "results, because the sentences name no one and only the section heading (\"Case 3\") ties them to a patient. In other papers "
+      "helpers quoted such a heading with the finding and the check accepted it. The instructions do not say which is right; the "
+      "withdrawals were left as decided and the question is put to Jimmy (§8).")
+    w("- **One group judged two ways at the end.** In one Alexander cohort paper a second check reader judged seven repaired claims "
+      "partially supported where the first reader had passed 46 of the same kind with different quotes; both readings stand as given.")
     w("- **Free-copy runs came from PDFs.** Their texts are Docling conversions, and a few tables are scrambled in conversion; helpers "
       "withdrew values they could not place in a column.")
     w("- **Downstream outputs are not rebuilt.** Variant normalization, HPO binding, phenopackets, concordance and gap candidates "
@@ -235,7 +244,9 @@ def main():
       "abbreviation, or a gene symbol when the paper names the gene only for the disease in general and not for a cited patient? "
       "The helpers withdrew these.")
     w("6. **The repair threshold.** Papers with fewer than five failed claims were left as judged. Lower it, or leave it?")
-    w("7. **Which run is primary** for concordance and gap candidates, and whether to rebuild the downstream outputs from the "
+    w("7. **Case headings.** Does a section heading that names one case (\"Case 3\", \"Patient 1\") show who the sentences under it "
+      "are about, when the heading is quoted with the finding? If yes, the values withdrawn for this reason can be restored in one small round.")
+    w("8. **Which run is primary** for concordance and gap candidates, and whether to rebuild the downstream outputs from the "
       "corrected runs.")
     w("")
     (ROOT / "reports" / "evidence_correction_d56_findings.md").write_text("\n".join(L) + "\n")
