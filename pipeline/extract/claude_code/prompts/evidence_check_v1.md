@@ -27,6 +27,7 @@ Now open the paper and find each quote. Record `in_paper`:
 Step 2 can only lower a verdict. If the paper supports the value but the quotes alone do not, the claim still fails Step 1: the evidence is what is judged, not the paper.
 
 ## Field rules (decided 2026-12-14, after the calibration round)
+- **`individual_label_in_paper`.** The label may be made up by the extractor when the paper prints none ("patient", "proband's mother"). It is supported when the quotes show that this person appears in the paper.
 - **Feature status.** `observed` needs the quotes to say the person has the feature; `excluded` needs them to say explicitly that the person does not, or that the finding it measures was normal. A "–" or "0" needs its quoted definition.
 - **Hedged wording.** A finding stated with a hedge ("suggesting", "possible", "probable", "suspected", "consistent with") supports `observed`. A hedged absence ("unlikely", "unsure whether", "may not") does not support `excluded`.
 - **Age at onset.** A quoted age at onset or first symptom supports an onset field. A quoted age at diagnosis, first presentation or admission also supports it, unless the paper gives this person a separate onset age (then `misleading`).

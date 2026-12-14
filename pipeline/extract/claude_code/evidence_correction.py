@@ -211,7 +211,7 @@ def cmd_apply(a) -> int:
             texts[pmid] = (norm_exact(t), norm_lenient(t))
         return norm_exact(q) in texts[pmid][0] or norm_lenient(q) in texts[pmid][1]
 
-    decided, rejected = {}, []
+    decided, rejected, label_guard = {}, [], []
     for cid in sorted(rows):
         r, cl = rows[cid], by_id[cid]
         act = (r.get("action") or "").strip()
@@ -246,6 +246,11 @@ def cmd_apply(a) -> int:
             why = f"who {who!r} not allowed"
         if why is None and act in ("revise", "withdraw") and not reason:
             why = "no reason given"
+        if why is None and act == "withdraw" and cl["field"] == "individual_label_in_paper":
+            # a label the extractor made up is allowed; blanking it would cut the person's rows loose
+            decided[cid] = {"action": "keep", "who": "", "reason": "label withdraw not applied: " + reason, "quotes": [], "new_value": None}
+            label_guard.append(cid)
+            continue
         if why:
             rejected.append({"claim_id": cid, "pmid": cl["pmid"], "file": r["_file"], "why": why})
             continue
@@ -367,6 +372,7 @@ def cmd_apply(a) -> int:
         "script_rules": {k: v for k, v in c.items() if k not in ACTIONS and k != "kept_original"},
         "quote_chars_median": {"before": _median([r["chars_before"] for r in log if r["action"] != "withdraw"]),
                                "after": _median([r["chars_after"] for r in log if r["action"] != "withdraw"])},
+        "label_withdrawals_not_applied": label_guard,
         "rejected_in_last_round": len(rejected), "missing_in_last_round": len(missing), "file_problems": file_problems,
     }
     (new / "evidence_correction_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
