@@ -19,15 +19,17 @@ sys.path.insert(0, str(ROOT))
 from pipeline.extract.claude_code import evidence_correction as ec  # noqa: E402
 
 csv.field_size_limit(sys.maxsize)
-PATTERN = re.compile(r"empty|no (patient |person )?label|unlabel|not labelled|merged|blank", re.I)
-ROUND = 9
+PATTERN = re.compile(r"empty|no (patient |person )?label|unlabel|not labelled|merged|blank|wrap", re.I)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--disease", required=True); ap.add_argument("--source-run", required=True)
     ap.add_argument("--out-dir", required=True)
+    ap.add_argument("--round", type=int, default=9, help="round number of the repair files written; use one above every round already applied")
+    ap.add_argument("--only-files", nargs="*", help="look only at withdrawals whose last decision is in these correction files (e.g. the files of one repair round)")
     a = ap.parse_args()
+    ROUND = a.round
     src = ec.run_dir(a.disease, a.source_run)
     new = ec.run_dir(a.disease, ec.corrected_id(a.source_run))
     files = sorted((new / "evidence_correction").glob("*.csv"),
@@ -41,16 +43,19 @@ def main():
             if act == "keep" and ".r" in f.stem:
                 continue
             last[(r.get("claim_id") or "").strip()] = (act, (r.get("reason") or "").strip(), f.name)
-    ids = {c: v for c, v in last.items() if v[0] == "withdraw" and PATTERN.search(v[1])}
+    ids = {c: v for c, v in last.items() if v[0] == "withdraw" and PATTERN.search(v[1])
+           and (not a.only_files or v[2] in a.only_files)}
     by_id = {c["claim_id"]: c for c in ec.load_claims(src)}
     per_paper = ec.chunk_rows(src, [by_id[c] for c in sorted(ids)])
     out = Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
     for pmid, items in sorted(per_paper.items()):
         for it in items:
             it["rejected_because"] = ("an earlier correction withdrew this value with the reason: \"" + ids[it["claim_id"]][1] +
-                                      "\". Look again under the merged-cells rule of the instructions: a value printed once for a "
-                                      "block of table rows holds for the rows under it. If that is the case here, complete the claim "
-                                      "as the rule says; if it is not, withdraw it again.")
+                                      "\". Look again. Under the merged-cells rule of the instructions, a value printed once for a block "
+                                      "of table rows holds for the rows under it; and a cell whose text wraps onto the following "
+                                      "line(s) of the converted table belongs to the row it starts in, so quote the row from its "
+                                      "label through the wrapped lines as one unbroken span. If either is the case here, complete "
+                                      "the claim; if not, withdraw it again.")
         with (out / f"{pmid}_1.r{ROUND}.csv").open("w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(items[0].keys()))
             w.writeheader(); w.writerows(items)
