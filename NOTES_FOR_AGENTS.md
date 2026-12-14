@@ -6,7 +6,7 @@ How to maintain it:
 - Add what a future session would need to know. Keep entries short and dated.
 - Decisions belong in `DECISIONS.md`, spend in `BUDGET.md` and commitments in `CONTEXT.md`. This file points to those; it doesn't repeat them.
 
-*Last updated 2026-11-16.*
+*Last updated 2026-12-14.*
 
 ## 1. Where things stand
 
@@ -252,3 +252,12 @@ These come from pre-registration §5.3. Keep all of them out of `pipeline/`:
 - **Commits.** Commit after each step. Say in the message what changed, and what deliberately didn't (e.g. "No changes to CONTEXT.md, metrics or thresholds").
 
 - **Evidence-correction round (D-56, started 2026-12-14).** Read `DECISIONS.md` D-56 first. Code: `pipeline/extract/claude_code/evidence_correction.py` (prep, apply, check-prep, check-merge, repair-prep); instructions `prompts/evidence_correction_v1.md` and `evidence_check_v1.md`; helpers' task files from `analysis/evidence_correction/make_launch.py`; cost and conduct from `helper_costs.py`. Corrected runs are `ec1-<source run>`; registered runs are never touched. Restore a disease's texts with `restore_corpus.py`, `to_markdown --skip-existing`, `restore_supplements.sh <d>`, then prove them with `quotes_found.py` (LAD-I: 38,605 of 38,606 quotes re-found; without the supplements 4,348 were lost). The supplement tools rewrite the tracked `supplementary/manifest.csv` and `conversion.csv`; the script puts them back from git, so never commit a change to them.
+  - **State on 2026-12-14:** five registered runs are corrected (Tangier, LAD-I, SSADH, AxD, HA20); report `reports/evidence_correction_d56_findings.md` (`summary.py --date <d>`, then `report.py --date <d>`; manifests from `make_manifest.py`). **Danon and the free-copy batches are not run: they wait on Jimmy's answer about the $1,500** (open decisions, D-56). Danon's texts are restored and proven (52,903 of 52,904 quotes). Stage 4 has not been run on any corrected run, and the new audit sample is not drawn.
+  - **Order of steps for one run:** `prep` → correction helpers → `apply` → `span_check` → `check-prep` → check helpers → `check-merge` → `check_consistency.py` → `repair-prep --round N --min-claims 5 [--extra ids.json]` → repair helpers → `apply` → `span_check` → `check-prep` (incremental) → check → `check-merge`. Then once each: `review_layout_withdrawals.py` and `withdrawal_consistency.py`, each followed by apply, span check and a check of what changed.
+  - **Round files are applied in numeric order**, and a later valid decision replaces an earlier one, so give a later review a higher round number than every earlier one (HA20 used 10 and 11 after 8 and 9 for that reason).
+  - **Run `withdrawal_consistency.py` once per run.** After its own round the deciding helper counts as a "reader", and a second run flags the same groups again.
+  - **The launch counter (`queue.py next <n>`) marks tasks as launched when it prints them.** Launch every task it prints in the same message; twice a printed task was not started and had to be found by its missing output.
+  - **Check helpers that write one verdict for all claims by script or loop:** the session's permission check refuses the write. Set the file aside, give the chunk to a fresh helper once, keep the second reading and list it in `second_readings_<date>.csv`.
+  - **`git add -f a b c` adds nothing when one of the paths does not exist.** Add the quote-free run files one by one. Per-paper files go through `public_files.py --add` (open-licence papers only); `claims.csv` is never committed.
+  - **One helper can be far stricter than the rest** (30 values withdrawn in one paper because "the sentence names no patient", inside that patient's own paragraph). Read the withdrawal reasons by paper after every round; a paper with ten or more withdrawals for one reason needs a second look.
+  - **Cost:** $0.021 per claim reviewed by helper transcripts, $0.015 by the session counter (correction and check together). Take a `get_session` reading before the first helper and after the last, and record both measures; the two differed by 45%.
