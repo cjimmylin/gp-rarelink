@@ -625,6 +625,11 @@ def cmd_repair_prep(a) -> int:
             cl["claim_id"] = cl["source_claim_id"]
             cl["_g"] = g
             todo.append(cl)
+    # a repair helper has to read the whole paper again, so papers with only a few failing claims are left as judged:
+    # those claims stay "not supported" and are kept out of the records, as the registered pipeline does
+    n_by_paper = Counter(cl["pmid"] for cl in todo)
+    skipped = [cl for cl in todo if n_by_paper[cl["pmid"]] < a.min_claims]
+    todo = [cl for cl in todo if n_by_paper[cl["pmid"]] >= a.min_claims]
     per_paper = chunk_rows(rd, todo)
     why = {cl["claim_id"]: cl["_g"] for cl in todo}
     out_dir = Path(a.out_dir)
@@ -640,7 +645,8 @@ def cmd_repair_prep(a) -> int:
             w.writerows(items)
     done.update({cl["claim_id"]: a.round for cl in todo})
     done_f.write_text(json.dumps(done, indent=0, sort_keys=True) + "\n")
-    print(json.dumps({"run_id": new_id, "claims_sent_back": len(todo), "papers": len(per_paper), "round": a.round}))
+    print(json.dumps({"run_id": new_id, "claims_sent_back": len(todo), "papers": len(per_paper), "round": a.round,
+                      "left_as_judged": len(skipped), "papers_below_threshold": len({c["pmid"] for c in skipped})}))
     return 0
 
 
@@ -672,6 +678,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("repair-prep")
     p.add_argument("--disease", required=True); p.add_argument("--source-run", required=True)
     p.add_argument("--out-dir", required=True); p.add_argument("--round", type=int, required=True)
+    p.add_argument("--min-claims", type=int, default=5, help="send a paper back only when at least this many of its claims failed the check")
     p.set_defaults(fn=cmd_repair_prep)
     p = sub.add_parser("check-merge")
     p.add_argument("--disease", required=True); p.add_argument("--run-id", required=True)
