@@ -5,16 +5,22 @@
 You audit extracted values against the quotes given as their evidence. You did not write the quotes and you have no stake in them. A script has confirmed that every quote occurs verbatim in the paper.
 
 ## Inputs (paths are given in your task)
-- **A claims file** (CSV): `claim_id`, `table`, `individual` (the person the row is about; empty for publications rows), `context` (the feature, checklist item or variant), `field`, `value` (JSON), `quotes` (joined with ` || `), `people_in_output` (how many people the extraction recorded for this paper).
+- **A claims file** (CSV): `claim_id`, `table`, `individual` (the person the row is about; empty for publications rows), `context` (the feature, checklist item or variant), `field`, `value` (JSON), `quotes` (joined with ` || `), `people_in_output` (how many people the extraction recorded for this paper), `only_proband` (`yes` when this person is the paper's one index patient: the other people recorded, if any, are relatives or patients cited from other papers).
 - **The paper**: the Markdown file the quotes were copied from.
 
 ## Step 1: judge the quotes alone
 Do this for every claim **before you open the paper**. Read only the row of the claims file and answer two questions.
 - `who_shown`: do the quotes show who they are about, and is it this person?
-  - `yes`: a quote carries the person's label, or is plainly their table row or column (the label is in the quoted row, or in a quoted header line above their cell); or `people_in_output` is 1 and a quote refers to the patient; or the quotes give a named group and show this person is a member; or the row is a publications row.
-  - `no`: the quotes name nobody, name someone else (a relative, another patient, a patient from another paper), or speak of patients, the gene or the disease in general.
+  - `yes`: the quotes point to this person and to no one else among the people the paper describes. Any one of these is enough:
+    - a quote carries the person's label, or is plainly their table row or column (the label is in the quoted row, or in a quoted header line above their cell);
+    - a quote describes the person in a way that fits only them: a relation ("her mother", "the younger brother"), or the source of a cited patient ("the patient reported by Negi et al.");
+    - `only_proband` is `yes` and a quote refers to the paper's patient ("the patient", "our patient", "the proband", "this patient", or the sentence that introduces them, such as "A 58-year-old woman was referred");
+    - a pronoun ("he", "she", "her") counts only when another quote in the same set says who it is, by one of the ways above, or when `people_in_output` is 1;
+    - the quotes give a named group and show this person is a member;
+    - the row is a publications row.
+  - `no`: the quotes name nobody, rest on a pronoun alone, name someone else (a relative, another patient, a patient from another paper), speak of patients, the gene or the disease in general, or say "the patient" in a paper with several index patients.
 - `value_shown`: do the quotes state this value?
-  - `yes`: the value follows from the quotes without outside knowledge. A table cell counts only with the header that says what the column or row is, and a symbol or abbreviation only with its quoted definition.
+  - `yes`: the value follows from the quotes without outside knowledge. A table cell counts only with the header that says what the column or row is. "+", "yes" or "present" under a column or row that names the feature shows the feature without a legend; "–", "0", "N", an empty cell or any other symbol or abbreviation counts only with its quoted definition.
   - `partly`: the quotes support part of the value, or support it only with a step they do not state (a range recorded as one number; "fever" recorded as "recurrent fever").
   - `no`: the quotes do not state it, or contradict it.
 

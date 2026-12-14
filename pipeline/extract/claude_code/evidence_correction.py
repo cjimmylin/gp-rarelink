@@ -19,7 +19,12 @@ Steps, each a subcommand:
            rejected and listed for one repair round; with --final they keep their
            original value and quotes.
   (then)   span_check on N, which writes N/claims.csv.
-  check-prep   chunk N's claims for the check helpers (prompts/evidence_check_v1.md).
+  check-prep   chunk N's claims that have no standing verdict for the check helpers
+           (prompts/evidence_check_v1.md). A verdict stands for a claim only while its value and quotes
+           are unchanged (a hash) and the rules it was given under still hold. Claims are keyed by the
+           id of the source claim, which never shifts.
+  repair-prep  send the claims the check did not find supported back to correction once, with the
+           check's reason; then apply, span_check, check-prep and check-merge again.
   check-merge  read N/evidence_check_v1/, derive each verdict from the helper's three
            answers (who shown, value shown, in paper) so a verdict cannot be softened,
            and write N/evidence_check_v1.csv in the layout Stage 4 reads
@@ -35,6 +40,7 @@ from __future__ import annotations
 import argparse
 import copy
 import csv
+import hashlib
 import json
 import sys
 from collections import Counter, defaultdict
@@ -53,6 +59,12 @@ WITHDRAW_CODES = ("other_person", "general_statement", "not_stated", "contradict
 CONTEXT_FIELD = {"phenotypic_features": "feature_text_as_stated", "phenotype_checklist": "checklist_feature",
                  "variants": "variant_original_string"}
 CHECK = "evidence_check_v1"
+# Revision of the check instructions. 1.1 (2026-12-14, Tangier pilot) only relaxed 1.0: the paper's one index
+# patient may be called "the patient"; a relation identifies a relative; "+" under a named column is observed;
+# a normal finding supports the excluded abnormality's feature text. So a 1.0 "supported" stands, and every
+# other 1.0 verdict is judged again.
+RULES = "1.1"
+STANDS_FROM = {"1.0": ("supported",)}
 
 
 def run_dir(disease: str, run_id: str) -> Path:
@@ -89,10 +101,15 @@ def chunk_rows(rd: Path, claims: list[dict]) -> dict[str, list[dict]]:
         rec = t[int(cl["row"])] if int(cl["row"]) < len(t) else {}
         label = cell_value(rec, "individual_label_in_paper") or ""
         ctx = cell_value(rec, CONTEXT_FIELD[cl["table"]]) if cl["table"] in CONTEXT_FIELD else ""
+        people = [r for r in tables.get("individuals") or [] if isinstance(r, dict)]
+        probands = [cell_value(r, "individual_label_in_paper") for r in people if cell_value(r, "is_proband") is True]
         per_paper[cl["pmid"]].append({
             "claim_id": cl["claim_id"], "table": cl["table"], "individual": label, "context": "" if ctx is None else str(ctx),
             "field": cl["field"], "value": cl["value"], "quotes": cl["span"],
-            "people_in_output": len(tables.get("individuals") or [])})
+            "people_in_output": len(people),
+            # "yes" when this person is the only proband the extraction recorded for the paper: then "the patient",
+            # "our patient" or "the proband" in a quote can only mean them
+            "only_proband": "yes" if label and probands == [label] else "no"})
     return per_paper
 
 
@@ -182,10 +199,10 @@ def cmd_apply(a) -> int:
     papers = {p.stem: json.loads(p.read_text()) for p in sorted((src / "per_paper").glob("*.json"))}
     empties = empty_cells(papers)
 
-    # the helpers' rows; a later file (repair rounds sort after the first files) replaces an earlier row
-    rows: dict[str, dict] = {}
-    file_problems = []
-    for f in sorted((new / "evidence_correction").glob("*.csv"), key=lambda p: (p.stem.count(".r"), p.stem)):
+    # the helpers' rows, file by file; repair rounds (<pmid>_1.r<n>.csv) are read after the first files
+    files, file_problems = [], []
+    for f in sorted((new / "evidence_correction").glob("*.csv"), key=lambda p: (int(p.stem.split(".r")[1]) if ".r" in p.stem else 0, p.stem)):
+        own = {}
         try:
             for r in csv.DictReader(f.open(newline="")):
                 cid = (r.get("claim_id") or "").strip()
@@ -196,13 +213,11 @@ def cmd_apply(a) -> int:
                     file_problems.append(f"{f.name}: claim {cid} belongs to another paper")
                     continue
                 r["_file"] = f.name
-                rows[cid] = r
+                own[cid] = r
         except csv.Error as e:
             file_problems.append(f"{f.name}: does not parse ({e})")
-    missing = sorted(todo - set(rows))
-    by_paper_rows = defaultdict(dict)
-    for cid, r in rows.items():
-        by_paper_rows[by_id[cid]["pmid"]][cid] = r
+        files.append((f.name, own))
+    missing = sorted(todo - {cid for _, own in files for cid in own})
 
     texts = {}
     def found(pmid: str, q: str) -> bool:
@@ -211,50 +226,57 @@ def cmd_apply(a) -> int:
             texts[pmid] = (norm_exact(t), norm_lenient(t))
         return norm_exact(q) in texts[pmid][0] or norm_lenient(q) in texts[pmid][1]
 
-    decided, rejected, label_guard = {}, [], []
-    for cid in sorted(rows):
-        r, cl = rows[cid], by_id[cid]
+    def judge(cid, r, own):
+        """(decision, None) for a valid row, (None, why) for a rejected one."""
+        cl = by_id[cid]
         act = (r.get("action") or "").strip()
         who = (r.get("who") or "").strip()
         reason = (r.get("reason") or "").strip()
-        why = None
         quotes, new_value = [], None
         if act not in ACTIONS:
-            why = f"action {act!r} not allowed"
-        elif act in ("complete", "revise"):
+            return None, f"action {act!r} not allowed"
+        if act in ("complete", "revise"):
             try:
-                quotes = parse_quotes(r.get("quotes"), by_paper_rows[cl["pmid"]])
+                quotes = parse_quotes(r.get("quotes"), own)
             except (ValueError, json.JSONDecodeError) as e:
-                why = f"quotes: {e}"
-            if why is None and not quotes:
-                why = "no quotes given"
-            if why is None:
-                lost = [q for q in quotes if not found(cl["pmid"], q)]
-                if lost:
-                    why = f"{len(lost)} of {len(quotes)} quotes not found in the paper"
-            if why is None and act == "revise":
+                return None, f"quotes: {e}"
+            if not quotes:
+                return None, "no quotes given"
+            lost = [q for q in quotes if not found(cl["pmid"], q)]
+            if lost:
+                return None, f"{len(lost)} of {len(quotes)} quotes not found in the paper"
+            if act == "revise":
                 try:
                     new_value = json.loads(r.get("new_value") or "")
                 except json.JSONDecodeError:
-                    why = "new_value is not JSON"
+                    return None, "new_value is not JSON"
                 allowed = (schema.get(cl["table"]) or {}).get("fields", {}).get(cl["field"], {}).get("enum_values")
-                if why is None and allowed and new_value not in allowed:
-                    why = f"new_value {new_value!r} not allowed for this field"
-                if why is None and new_value in (None, "", "not reported"):
-                    why = "revise to an empty value: use withdraw"
-        if why is None and act in ("complete", "revise") and who not in WHO:
-            why = f"who {who!r} not allowed"
-        if why is None and act in ("revise", "withdraw") and not reason:
-            why = "no reason given"
-        if why is None and act == "withdraw" and cl["field"] == "individual_label_in_paper":
+                if allowed and new_value not in allowed:
+                    return None, f"new_value {new_value!r} not allowed for this field"
+                if new_value in (None, "", "not reported"):
+                    return None, "revise to an empty value: use withdraw"
+            if who not in WHO:
+                return None, f"who {who!r} not allowed"
+        if act in ("revise", "withdraw") and not reason:
+            return None, "no reason given"
+        if act == "withdraw" and cl["field"] == "individual_label_in_paper":
             # a label the extractor made up is allowed; blanking it would cut the person's rows loose
-            decided[cid] = {"action": "keep", "who": "", "reason": "label withdraw not applied: " + reason, "quotes": [], "new_value": None}
             label_guard.append(cid)
-            continue
-        if why:
-            rejected.append({"claim_id": cid, "pmid": cl["pmid"], "file": r["_file"], "why": why})
-            continue
-        decided[cid] = {"action": act, "who": who, "reason": reason, "quotes": quotes, "new_value": new_value}
+            return {"action": "keep", "who": "", "reason": "label withdraw not applied: " + reason, "quotes": [], "new_value": None}, None
+        return {"action": act, "who": who, "reason": reason, "quotes": quotes, "new_value": new_value}, None
+
+    decided, rejected, label_guard, last_bad = {}, [], [], {}
+    for fname, own in files:
+        for cid in sorted(own):
+            d, why = judge(cid, own[cid], own)
+            if why:
+                last_bad[cid] = {"claim_id": cid, "pmid": by_id[cid]["pmid"], "file": fname, "why": why}
+                continue
+            last_bad.pop(cid, None)
+            if d["action"] == "keep" and cid in decided:
+                continue          # "keep" in a repair round keeps the earlier correction, not the source quotes
+            decided[cid] = d
+    rejected = list(last_bad.values())
 
     with (new / "evidence_correction_rejected.csv").open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["claim_id", "pmid", "file", "why"])
@@ -392,19 +414,115 @@ def _median(xs):
     return xs[len(xs) // 2] if xs else None
 
 
+def evidence_hash(value: str, span: str) -> str:
+    return hashlib.sha256((value + "\x1f" + span).encode()).hexdigest()[:16]
+
+
+def current_claims(disease: str, run_id: str) -> list[dict]:
+    """The corrected run's claims, each with the id of the source claim it came from.
+
+    Source ids are stable; the corrected run's own ids shift whenever a repair round removes a row. So helpers'
+    check files, and everything that carries a verdict from one round to the next, are keyed by the source id.
+    """
+    rd = run_dir(disease, run_id)
+    src = run_dir(disease, run_id[len("ec1-"):])
+    src_id = {(c["pmid"], c["table"], int(c["row"]), c["field"]): c["claim_id"] for c in load_claims(src)}
+    removed = defaultdict(set)
+    for r in csv.DictReader((rd / "evidence_correction_log.csv").open(newline="")):
+        if r["row_removed"] == "yes":
+            removed[(r["pmid"], r["table"])].add(int(r["row"]))
+    n_rows = {}
+    for f in sorted((src / "per_paper").glob("*.json")):
+        for t, rows in (json.loads(f.read_text()).get("tables") or {}).items():
+            n_rows[(f.stem, t)] = len(rows or [])
+    old_row = {}
+    for (pmid, t), n in n_rows.items():
+        kept = [i for i in range(n) if i not in removed[(pmid, t)]]
+        for new_i, old_i in enumerate(kept):
+            old_row[(pmid, t, new_i)] = old_i
+    out = load_claims(rd)
+    for cl in out:
+        cl["run_claim_id"] = cl["claim_id"]
+        key = (cl["pmid"], cl["table"], old_row.get((cl["pmid"], cl["table"], int(cl["row"]))), cl["field"])
+        cl["source_claim_id"] = src_id.get(key, "")
+        cl["hash"] = evidence_hash(cl["value"], cl["span"])
+    lost = [c["run_claim_id"] for c in out if c["class"] == "model" and not c["source_claim_id"]]
+    if lost:
+        raise SystemExit(f"{len(lost)} corrected claims have no source claim, e.g. {lost[:3]}")
+    return out
+
+
+def load_check(rd: Path) -> tuple[dict, dict]:
+    """The chunk manifest and, per chunk, the helper's rows that parse and carry allowed answers."""
+    mf = rd / f"{CHECK}_chunks.json"
+    manifest = json.loads(mf.read_text()) if mf.exists() else {"chunks": []}
+    rows = {}
+    for ch in manifest["chunks"]:
+        f = rd / CHECK / f"{ch['chunk']}.csv"
+        got = {}
+        if f.exists():
+            for r in csv.DictReader(f.open(newline="")):
+                cid = (r.get("claim_id") or "").strip()
+                v = verdict_from((r.get("who_shown") or "").strip(), (r.get("value_shown") or "").strip(), (r.get("in_paper") or "").strip())
+                if cid in ch["claims"] and v is not None:
+                    got[cid] = {"verdict": v, "said": (r.get("verdict") or "").strip(), "reason": (r.get("reason") or "").strip(),
+                                "who_shown": r["who_shown"].strip(), "value_shown": r["value_shown"].strip(), "in_paper": r["in_paper"].strip(),
+                                "chunk": ch["chunk"], "rules": ch["rules"]}
+        rows[ch["chunk"]] = got
+    return manifest, rows
+
+
+def accepted(cl: dict, manifest: dict, rows: dict):
+    """The newest verdict given on exactly this value and these quotes, under rules that still hold."""
+    sid = cl["source_claim_id"]
+    for ch in reversed(manifest["chunks"]):
+        if ch["claims"].get(sid) != cl["hash"]:
+            continue
+        g = rows[ch["chunk"]].get(sid)
+        if g and (ch["rules"] == RULES or g["verdict"] in STANDS_FROM.get(ch["rules"], ())):
+            return g
+    return None
+
+
 def cmd_check_prep(a) -> int:
     rd = run_dir(a.disease, a.run_id)
-    claims = load_claims(rd)
-    per_paper = chunk_rows(rd, claims)
-    chunks = write_chunks(per_paper, Path(a.out_dir), a.chunk)
+    claims = current_claims(a.disease, a.run_id)
+    manifest, rows = load_check(rd)
+    open_claims = [c for c in claims if c["class"] == "model" and accepted(c, manifest, rows) is None]
+    for c in open_claims:
+        c["claim_id"] = c["source_claim_id"]          # what the helper sees and writes back
+    per_paper = chunk_rows(rd, open_claims)
+    hashes = {c["source_claim_id"]: c["hash"] for c in open_claims}
+    used = Counter(ch["pmid"] for ch in manifest["chunks"])
+    out_dir = Path(a.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    new_chunks = []
+    for pmid, items in sorted(per_paper.items()):
+        n = max(1, -(-len(items) // a.chunk))
+        per = -(-len(items) // n)
+        for k in range(n):
+            part = items[k * per:(k + 1) * per]
+            if not part:
+                continue
+            used[pmid] += 1
+            name = f"{pmid}_{used[pmid]}"
+            with (out_dir / f"{name}.csv").open("w", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(part[0].keys()))
+                w.writeheader()
+                w.writerows(part)
+            new_chunks.append({"chunk": name, "pmid": pmid, "rules": RULES, "claims": {x["claim_id"]: hashes[x["claim_id"]] for x in part}})
+    manifest["chunks"] += new_chunks
+    (rd / f"{CHECK}_chunks.json").write_text(json.dumps(manifest, indent=1) + "\n")
     with (rd / f"{CHECK}_claims.csv").open("w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["claim_id", "pmid", "table", "row", "field", "value", "class"])
+        cols = ["claim_id", "pmid", "table", "row", "field", "value", "class", "source_claim_id"]
+        w = csv.DictWriter(fh, fieldnames=cols)
         w.writeheader()
-        w.writerows({k: cl[k] for k in w.fieldnames} for cl in claims)
-    summary = {"run_id": a.run_id, "instructions": "evidence_check_v1.md", "claims": len(claims),
-               "by_class": dict(Counter(cl["class"] for cl in claims)), "chunks": len(chunks), "chunk_size": a.chunk, "chunk_list": chunks}
+        w.writerows({**{k: cl[k] for k in cols if k != "claim_id"}, "claim_id": cl["run_claim_id"]} for cl in claims)
+    summary = {"run_id": a.run_id, "instructions": f"evidence_check_v1.md (rules {RULES})", "claims": len(claims),
+               "by_class": dict(Counter(cl["class"] for cl in claims)), "open_claims": len(open_claims),
+               "new_chunks": [{"chunk": c["chunk"], "claims": len(c["claims"])} for c in new_chunks], "chunks_in_all": len(manifest["chunks"])}
     (rd / f"{CHECK}_prep.json").write_text(json.dumps(summary, indent=2) + "\n")
-    print(json.dumps({k: summary[k] for k in ("run_id", "claims", "by_class", "chunks")}))
+    print(json.dumps({"run_id": a.run_id, "claims": len(claims), "open_claims": len(open_claims), "new_chunks": len(new_chunks)}))
     return 0
 
 
@@ -421,47 +539,28 @@ def verdict_from(who: str, value: str, in_paper: str) -> str | None:
 
 def cmd_check_merge(a) -> int:
     rd = run_dir(a.disease, a.run_id)
-    claims = list(csv.DictReader((rd / f"{CHECK}_claims.csv").open(newline="")))
-    prep = json.loads((rd / f"{CHECK}_prep.json").read_text())
-    todo = {c["claim_id"] for c in claims if c["class"] == "model"}
-    pmid_of = {c["claim_id"]: c["pmid"] for c in claims}
-    got, problems, softened = {}, [], 0
-    for ch in prep["chunk_list"]:
-        f = rd / CHECK / f"{ch['chunk']}.csv"
-        if not f.exists():
-            problems.append(f"{ch['chunk']}: file missing")
-            continue
-        for r in csv.DictReader(f.open(newline="")):
-            cid = (r.get("claim_id") or "").strip()
-            if cid not in todo or pmid_of[cid] != ch["pmid"]:
-                problems.append(f"{ch['chunk']}: claim {cid!r} is not in this chunk's paper")
-                continue
-            v = verdict_from((r.get("who_shown") or "").strip(), (r.get("value_shown") or "").strip(), (r.get("in_paper") or "").strip())
-            if v is None:
-                problems.append(f"{ch['chunk']}: {cid} has an answer outside the allowed values")
-                continue
-            if (r.get("verdict") or "").strip() != v:
-                softened += 1
-            if cid in got:
-                problems.append(f"{ch['chunk']}: {cid} judged twice")
-            got[cid] = {"verdict": v, "reason": (r.get("reason") or "").strip(), "who_shown": r["who_shown"].strip(),
-                        "value_shown": r["value_shown"].strip(), "in_paper": r["in_paper"].strip()}
-    missing = sorted(todo - set(got))
-    if (problems or missing) and not a.allow_missing:
-        print(json.dumps({"problems": problems[:20], "missing": len(missing), "first_missing": missing[:5]}, indent=1))
-        return 1
-    out, c = [], Counter()
+    claims = current_claims(a.disease, a.run_id)
+    manifest, rows = load_check(rd)
+    out, c, missing, softened = [], Counter(), [], 0
     for cl in claims:
-        g = got.get(cl["claim_id"])
+        base = {"claim_id": cl["run_claim_id"], **{k: cl[k] for k in ("pmid", "table", "row", "field", "value", "class", "source_claim_id")}}
         if cl["class"] != "model":
-            row = {"verdict": "not_judged", "source": "bookkeeping", "reason": "", "about": "", "who_shown": "", "value_shown": "", "in_paper": ""}
-        elif g is None:
-            row = {"verdict": "not_judged_yet", "source": "", "reason": "", "about": "", "who_shown": "", "value_shown": "", "in_paper": ""}
+            row = {"verdict": "not_judged", "source": "bookkeeping", "reason": "", "about": "", "who_shown": "", "value_shown": "", "in_paper": "", "check_chunk": ""}
         else:
-            row = {"verdict": g["verdict"], "source": "evidence_check_v1", "reason": g["reason"],
-                   "about": "shown" if g["who_shown"] == "yes" else "not_shown", **{k: g[k] for k in ("who_shown", "value_shown", "in_paper")}}
+            g = accepted(cl, manifest, rows)
+            if g is None:
+                missing.append(cl["source_claim_id"])
+                row = {"verdict": "not_judged_yet", "source": "", "reason": "", "about": "", "who_shown": "", "value_shown": "", "in_paper": "", "check_chunk": ""}
+            else:
+                softened += g["said"] != g["verdict"]
+                row = {"verdict": g["verdict"], "source": "evidence_check_v1", "reason": g["reason"],
+                       "about": "shown" if g["who_shown"] == "yes" else "not_shown", **{k: g[k] for k in ("who_shown", "value_shown", "in_paper")},
+                       "check_chunk": f"{g['chunk']} (rules {g['rules']})"}
         c[row["verdict"]] += 1
-        out.append({**{k: cl[k] for k in ("claim_id", "pmid", "table", "row", "field", "value", "class")}, **row})
+        out.append({**base, **row})
+    if missing and not a.allow_missing:
+        print(json.dumps({"missing": len(missing), "first_missing": missing[:5]}, indent=1))
+        return 1
     with (rd / f"{CHECK}.csv").open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(out[0].keys()))
         w.writeheader()
@@ -470,7 +569,7 @@ def cmd_check_merge(a) -> int:
     n = len(judged)
     k_uns = sum(r["verdict"] in ("unsupported", "span_not_found") for r in judged)
     k_not = sum(r["verdict"] != "supported" for r in judged)
-    summary = {"run_id": a.run_id, "instructions": "evidence_check_v1.md", "claims": len(out), "verdicts": dict(c),
+    summary = {"run_id": a.run_id, "instructions": f"evidence_check_v1.md (rules {RULES})", "claims": len(out), "verdicts": dict(c),
                "judged": n, "unsupported_or_not_found": share(k_uns, n), "not_supported": share(k_not, n),
                "who_not_shown": share(sum(r["who_shown"] == "no" for r in judged), n),
                "value_not_shown": share(sum(r["value_shown"] == "no" for r in judged), n),
@@ -478,11 +577,47 @@ def cmd_check_merge(a) -> int:
                "helper_verdict_differed_from_its_answers": softened,
                "by_field": {k: dict(v) for k, v in sorted(_byv(judged, lambda r: f"{r['table']}.{r['field']}").items())},
                "by_paper": {k: dict(v) for k, v in sorted(_byv(judged, lambda r: r["pmid"]).items())},
-               "problems": problems, "missing": len(missing),
+               "missing": len(missing),
                "note": "These shares are the check's own reading, not an error rate; the human audit measures that."}
     (rd / f"{CHECK}_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps({k: summary[k] for k in ("run_id", "judged", "verdicts", "unsupported_or_not_found", "not_supported",
-                                               "helper_verdict_differed_from_its_answers")}, indent=1))
+                                               "helper_verdict_differed_from_its_answers", "missing")}, indent=1))
+    return 0
+
+
+def cmd_repair_prep(a) -> int:
+    """Send the claims the check did not find supported back for one more correction, with the check's reason."""
+    new_id = corrected_id(a.source_run)
+    rd = run_dir(a.disease, new_id)
+    claims = current_claims(a.disease, new_id)
+    manifest, rows = load_check(rd)
+    done_f = rd / "evidence_correction_check_repairs.json"
+    done = json.loads(done_f.read_text()) if done_f.exists() else {}
+    todo = []
+    for cl in claims:
+        if cl["class"] != "model" or cl["source_claim_id"] in done:
+            continue
+        g = accepted(cl, manifest, rows)
+        if g is not None and g["verdict"] != "supported":
+            cl["claim_id"] = cl["source_claim_id"]
+            cl["_g"] = g
+            todo.append(cl)
+    per_paper = chunk_rows(rd, todo)
+    why = {cl["claim_id"]: cl["_g"] for cl in todo}
+    out_dir = Path(a.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for pmid, items in sorted(per_paper.items()):
+        for it in items:
+            g = why[it["claim_id"]]
+            it["rejected_because"] = (f"an independent reader judged these quotes {g['verdict']}: who shown {g['who_shown']}, "
+                                      f"value shown {g['value_shown']}, in the paper {g['in_paper']}. {g['reason']}")
+        with (out_dir / f"{pmid}_1.r{a.round}.csv").open("w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(items[0].keys()))
+            w.writeheader()
+            w.writerows(items)
+    done.update({cl["claim_id"]: a.round for cl in todo})
+    done_f.write_text(json.dumps(done, indent=0, sort_keys=True) + "\n")
+    print(json.dumps({"run_id": new_id, "claims_sent_back": len(todo), "papers": len(per_paper), "round": a.round}))
     return 0
 
 
@@ -509,8 +644,12 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(fn=cmd_apply)
     p = sub.add_parser("check-prep")
     p.add_argument("--disease", required=True); p.add_argument("--run-id", required=True)
-    p.add_argument("--out-dir", required=True); p.add_argument("--chunk", type=int, default=300)
+    p.add_argument("--out-dir", required=True); p.add_argument("--chunk", type=int, default=400)
     p.set_defaults(fn=cmd_check_prep)
+    p = sub.add_parser("repair-prep")
+    p.add_argument("--disease", required=True); p.add_argument("--source-run", required=True)
+    p.add_argument("--out-dir", required=True); p.add_argument("--round", type=int, required=True)
+    p.set_defaults(fn=cmd_repair_prep)
     p = sub.add_parser("check-merge")
     p.add_argument("--disease", required=True); p.add_argument("--run-id", required=True)
     p.add_argument("--allow-missing", action="store_true")

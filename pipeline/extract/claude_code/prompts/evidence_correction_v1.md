@@ -13,7 +13,7 @@ Neither part may rest on the surrounding text, on the table the quote came from,
 
 ## Inputs (paths are given in your task)
 - **The paper**: one Markdown file. It may end with a `## Supplementary material` section; treat it as part of the paper.
-- **A claims file** (CSV): `claim_id`, `table`, `individual` (the person the row is about; empty for publications rows), `context` (the feature, checklist item or variant the row is about), `field`, `value` (JSON), `quotes` (the present quotes, joined with ` || `), `people_in_output` (how many people the extraction recorded for this paper).
+- **A claims file** (CSV): `claim_id`, `table`, `individual` (the person the row is about; empty for publications rows), `context` (the feature, checklist item or variant the row is about), `field`, `value` (JSON), `quotes` (the present quotes, joined with ` || `), `people_in_output` (how many people the extraction recorded for this paper), `only_proband` (`yes` when this person is the paper's one index patient: the other people recorded, if any, are relatives or patients cited from other papers).
 
 ## What to do with each claim: one of four actions
 - `keep`: the present quotes already meet the standard. Give no new quotes.
@@ -26,15 +26,16 @@ Never add a value for a field that is empty, and never add a row. A wrong value 
 ## Rules for quotes
 - **Exact copies.** Each quote is copied character for character from the paper Markdown, including odd spacing and symbols, and is one contiguous piece of one line or paragraph. Never join, trim from the middle, correct or paraphrase. A script checks every quote against the paper and rejects the claim if one is not found.
 - **As few as do the job, as many as it takes.** Usually one to three quotes. Put the quote that identifies the person first.
-- **Showing who (several people in the paper).** At least one quote must carry the person's label as the paper prints it, or be the person's own table row or column:
-  - *Table with people as rows:* quote the person's row from its label through the cell you need, and the table's header line so the reader can see which column the cell is under.
-  - *Table with people as columns:* quote the header line that carries the people's labels, and the row from its row label through this person's cell.
-  - *Text:* quote the sentence that names the person. If the fact sits in a later sentence that says only "he" or "the patient", quote both sentences.
-- **Showing who (one person in the paper).** A quote that refers to the patient ("the patient", "our case", "she") is enough. If your quotes refer to nobody (a bare result, a figure legend, a table cell), add the sentence that introduces the patient.
+- **Showing who.** The quotes must point to this person and to no one else among the people the paper describes. Use the strongest way the paper offers:
+  - *The person's label, row or column.* In a table with people as rows, quote the person's row from its label through the cell you need, and the table's header line so the reader can see which column the cell is under. In a table with people as columns, quote the header line that carries the people's labels, and the row from its row label through this person's cell. In text, quote the sentence that names the person.
+  - *A description that fits only them:* a relation ("her mother", "the younger brother"), or the source of a cited patient ("the patient reported by Negi et al.").
+  - *The paper's one index patient* (`only_proband` is `yes`): a quote that refers to the patient ("the patient", "our patient", "the proband") or the sentence that introduces them is enough, even when relatives or cited patients are also recorded. If your quotes refer to nobody (a bare result, a figure legend, a table cell), add the sentence that introduces the patient.
+  - *Pronouns.* When the paper describes more than one person, "he", "she" or "her" alone shows nobody. Quote with it the sentence that says who the pronoun is.
+  - In a paper with several index patients, "the patient" is not enough: use the label, row or column.
 - **Relatives and patients from other papers.** A fact about the proband is not a fact about the mother, a sibling or a patient cited from an earlier report, and the reverse. The quotes must be about the person in `individual`. A relative takes the proband's variant facts (gene, change, zygosity, pathogenicity) only when the paper states them for the relative ("the mother carried the same variant").
 - **Named groups.** A statement about a named group ("all six patients", "P1–P4", "both sisters", "none of our patients") supports a value for a member. Quote the group statement **and** a quote showing this person belongs to the group (their row in the cohort table, or the sentence listing the members). If the paper's per-person table gives this person a different value, the table wins.
 - **General statements are not evidence for a person.** "Patients with this variant often had", "most patients", "the variants included" and statements about the disease or gene in general support no single person's value. If nothing better exists, withdraw.
-- **Symbols and abbreviations.** When a cell holds "+", "–", "0", "N", "NA", "Y", an abbreviation or a footnote mark, quote the legend or footnote that defines it. A "–" or "0" with no definition does not support "excluded".
+- **Symbols and abbreviations.** "+", "yes" or "present" under a column or row that names the feature shows the feature; quote the header that names it. When a cell holds "–", "0", "N", "NA", an abbreviation or a footnote mark, quote the legend or footnote that defines it. A "–", a "0" or an empty cell with no definition does not support "excluded".
 - **Stacked cells.** A cell holding several people's values ("18 / 24 / 21 / 57") supports one person's value only with a quote that fixes the order (a header such as "P1 / P2 / P3 / P4"). Without one, withdraw.
 - **Evidence that sits in two places.** If the value needs both (for example the variant in a table and its zygosity in the text, or "de novo" plus the sentence on parental testing), quote both.
 
