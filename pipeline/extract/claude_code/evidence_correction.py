@@ -149,9 +149,12 @@ def cmd_prep(a) -> int:
     new = run_dir(a.disease, corrected_id(a.source_run))
     new.mkdir(parents=True, exist_ok=True)
     claims = load_claims(src)
-    per_paper = chunk_rows(src, claims)
+    skip = set(a.skip_pmids or [])
+    per_paper = chunk_rows(src, [c for c in claims if c["pmid"] not in skip])
     chunks = write_chunks(per_paper, Path(a.out_dir), a.chunk)
     summary = {"run_id": new.name, "source_run": a.source_run, "instructions": "evidence_correction_v1.md",
+               # papers whose text could not be restored: left out of the corrected run, to be done when the text is back
+               "papers_not_corrected": sorted(skip),
                "claims_in_source": len(claims), "by_class": dict(Counter(c["class"] for c in claims)),
                "claims_to_review": sum(len(v) for v in per_paper.values()), "papers": len(per_paper),
                "chunks": len(chunks), "chunk_size": a.chunk, "chunk_list": chunks}
@@ -205,10 +208,11 @@ def cmd_apply(a) -> int:
     md_dir = Path(a.md_dir) if a.md_dir else Path("data/literature") / a.disease / "fulltext_md"
     schema = load_schema(Path(a.schema))
     prep = json.loads((new / "evidence_correction_prep.json").read_text())
-    claims = load_claims(src)
+    skip = set(prep.get("papers_not_corrected") or [])
+    claims = [c for c in load_claims(src) if c["pmid"] not in skip]
     by_id = {c["claim_id"]: c for c in claims}
     todo = {c["claim_id"] for c in claims if c["class"] == "model"}
-    papers = {p.stem: json.loads(p.read_text()) for p in sorted((src / "per_paper").glob("*.json"))}
+    papers = {p.stem: json.loads(p.read_text()) for p in sorted((src / "per_paper").glob("*.json")) if p.stem not in skip}
     empties = empty_cells(papers)
 
     # the helpers' rows, file by file; repair rounds (<pmid>_1.r<n>.csv) are read after the first files
@@ -396,6 +400,7 @@ def cmd_apply(a) -> int:
     codes = Counter((r["reason"].split()[0].strip(":,.;") if r["reason"] else "none") for r in log if r["action"] == "withdraw")
     summary = {
         "run_id": new.name, "source_run": a.source_run, "instructions": "evidence_correction_v1.md",
+        "papers_not_corrected": sorted(skip),
         "claims_reviewed": n, "actions": {k: c[k] for k in (*ACTIONS, "kept_original")},
         "share_changed": share(n - c["keep"] - c["kept_original"], n),
         "share_withdrawn": share(c["withdraw"], n),
@@ -663,6 +668,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("prep")
     p.add_argument("--disease", required=True); p.add_argument("--source-run", required=True)
     p.add_argument("--out-dir", required=True); p.add_argument("--chunk", type=int, default=250)
+    p.add_argument("--skip-pmids", nargs="*", help="papers whose text could not be restored; they are left out of the corrected run")
     p.set_defaults(fn=cmd_prep)
     p = sub.add_parser("apply")
     p.add_argument("--disease", required=True); p.add_argument("--source-run", required=True)
