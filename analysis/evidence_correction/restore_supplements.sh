@@ -14,6 +14,8 @@ import csv,sys
 print(' '.join(sorted({r['pmid'] for r in csv.DictReader(open('data/literature/$d/supplementary/conversion.csv')) if r['status'].startswith('included')})))")
 for p in $pmids; do
   .venv/bin/python -m pipeline.extract.corpus.fetch_supplementary --disease "$d" --pmid "$p" --fallback-pmc-cloud --max-file-mb 25 2>&1 | tail -1
+  # the tool rewrites the tracked manifest on every call; put the registered one back at once
+  git checkout -- "data/literature/$d/supplementary/manifest.csv"
 done
 git checkout -- "data/literature/$d/supplementary/manifest.csv"
 .venv/bin/python -m pipeline.extract.corpus.supplementary_to_text --disease "$d" 2>&1 | tail -2
