@@ -621,6 +621,7 @@ def cmd_repair_prep(a) -> int:
     manifest, rows = load_check(rd)
     done_f = rd / "evidence_correction_check_repairs.json"
     done = json.loads(done_f.read_text()) if done_f.exists() else {}
+    extra = json.loads(Path(a.extra).read_text()) if a.extra else {}
     todo = []
     for cl in claims:
         if cl["class"] != "model" or cl["source_claim_id"] in done:
@@ -629,6 +630,14 @@ def cmd_repair_prep(a) -> int:
         if g is not None and g["verdict"] != "supported":
             cl["claim_id"] = cl["source_claim_id"]
             cl["_g"] = g
+            todo.append(cl)
+        elif g is not None and cl["source_claim_id"] in extra:
+            # judged supported, but another check helper judged the same kind of claim in this paper (same field and
+            # value, the same general quotes) not supported: the stricter reading is taken for all of them
+            cl["claim_id"] = cl["source_claim_id"]
+            cl["_g"] = dict(g, verdict="partially_supported", who_shown="see reason", value_shown="see reason", in_paper="see reason",
+                            reason="another independent reader judged the same kind of claim in this paper, with quotes of the "
+                                   "same shape, not supported: " + extra[cl["source_claim_id"]])
             todo.append(cl)
     # a repair helper has to read the whole paper again, so papers with only a few failing claims are left as judged:
     # those claims stay "not supported" and are kept out of the records, as the registered pipeline does
@@ -651,6 +660,7 @@ def cmd_repair_prep(a) -> int:
     done.update({cl["claim_id"]: a.round for cl in todo})
     done_f.write_text(json.dumps(done, indent=0, sort_keys=True) + "\n")
     print(json.dumps({"run_id": new_id, "claims_sent_back": len(todo), "papers": len(per_paper), "round": a.round,
+                      "of_which_judged_supported_but_sent_for_consistency": sum(1 for cl in todo if cl["claim_id"] in extra),
                       "left_as_judged": len(skipped), "papers_below_threshold": len({c["pmid"] for c in skipped})}))
     return 0
 
@@ -685,6 +695,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--disease", required=True); p.add_argument("--source-run", required=True)
     p.add_argument("--out-dir", required=True); p.add_argument("--round", type=int, required=True)
     p.add_argument("--min-claims", type=int, default=5, help="send a paper back only when at least this many of its claims failed the check")
+    p.add_argument("--extra", help="JSON of source claim id -> reason (check_consistency.py --ids): claims judged supported that go back too")
     p.set_defaults(fn=cmd_repair_prep)
     p = sub.add_parser("check-merge")
     p.add_argument("--disease", required=True); p.add_argument("--run-id", required=True)
