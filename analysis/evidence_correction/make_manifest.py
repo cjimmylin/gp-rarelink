@@ -43,9 +43,9 @@ def main():
             "what_this_is": ("The source run's values with their evidence corrected: quotes completed so that they show the value and "
                              "who it is about, or the value withdrawn. No value was newly extracted. The source run is unchanged."),
             "served_model": sorted(costs.get("models", {})),
-            "served_model_note": "Every helper of the correction round (all five runs) reported this model in its transcript.",
+            "served_model_note": "Every helper of the correction round (all runs) reported this model in its transcript.",
             "files": {f: sha(ROOT / f) for f in FILES if (ROOT / f).exists()},
-            "note_on_files": ("The two instruction files gained rules while the runs were under way (check rules 1.0 to 1.4; DECISIONS.md, "
+            "note_on_files": ("The two instruction files gained rules while the runs were under way (check rules 1.0 to 1.5; DECISIONS.md, "
                               "D-56). The hashes are of the files as they stood when this manifest was written."),
             "check_rules": ks["instructions"],
             "papers_not_corrected": cs.get("papers_not_corrected"),
