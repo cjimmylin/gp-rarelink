@@ -1,0 +1,3392 @@
+{
+ "pmid": "39202422",
+ "instructions_version": "extract_v6",
+ "reports_individuals_with_tnfaip3_variant": true,
+ "relevance_note": "Case series of 10 cardiomyopathy patients with post-COVID myocarditis including one woman with Danon disease and her deceased son, both described individually: \"a diagnosis of Danon’s disease was confirmed: the same pathogenic mutation in a heterozygous state was detected in the LAMP2 gene as in her son\".",
+ "method_note": "Rows built by hand from reading the paper, written out by a short Python script that also checked spans. Scope: only Patient K (44-year-old woman, Danon disease) and her first son (LAMP2 mutation, HCM and WPW, died at 16) are in scope; the other 9 cohort patients have other cardiomyopathies (cohort size 10). Her father (died suddenly at 60) and second son (15, 'healthy') are not described as tested or affected with Danon disease and get no rows. Label: the paper uses 'Patient K' for two different people (the 44-year-old woman and a 39-year-old man with MYH7/MyBPC3 VUS); only the woman is in scope, so her label is 'Patient K' without a family suffix. Table 1 has patients as columns with no label row (header row is 'Sex'); column 2 (f, 44, 'Danone', LAMP2) is identified as Patient K because it is the only Danon/LAMP2 column; spans quote that row through column 2. The Table 1 genetic-findings cell for column 2 is broken across lines by the conversion ('LAMP2 p.E298' / blank line / 'Afs*38'); the protein value is recorded verbatim with its line breaks rather than joined. Patient K's genomic coordinates come from the son's printed variant (chrX:119576459_119576489del) via the sentence that she carries 'the same pathogenic mutation'; the son's protein change is left null because it is printed only in Patient K's column. Son's inheritance recorded as inherited maternal because the mother (Patient K) is stated to carry the same mutation. No genome build is attached to the coordinates (the GRCh37 statement in Methods concerns WES, not clearly this test). Patient K's vital status 'alive' rests on the Outcomes statement that the only two deaths were in AL-amyloidosis patients, plus Table 1 death row '–' (the '–' symbol is defined only for the SARS-CoV-2 rows, so it is not used alone). LGE is inferred from the group statement 'all patients showed subepicardial LGE'; note an internal contradiction: Methods say MRI of the heart in 6 patients while Results and the abstract say all patients underwent cardiac MRI. Reduced EF checklist item set observed from EF 34–41% on admission (EF 45% in June 2021) though the paper does not use the word 'reduced' for her. ECG 'no evidence of LV hypertrophy' while EchoCG shows LV hypertrophy up to 12 mm: different modalities, recorded as separate rows, not treated as a contradiction; LVH checklist observed from echo. No accessory pathway at the 2018 EP study is recorded as excluded, but the composite pre-excitation checklist item is left not reported for Patient K. 'Coronary angiography did not reveal any abnormal findings' recorded as written (excludes nothing more specific). Son's LVH checklist item set observed from the diagnosis of HCM. No stacked (' / ') cells occur; Table 1 'initial/ follow-up' EF values are defined by the row heading.",
+ "tables": {
+  "publications": [
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "first_author": {
+     "value": "Blagova",
+     "span": "Authors: Blagova Olga"
+    },
+    "year": {
+     "value": 2024,
+     "span": "Journal: Genes (2024)"
+    },
+    "study_type": {
+     "value": "case series/cohort",
+     "span": "This case series includes 10 patients with different CMPs who had COVID-19"
+    },
+    "n_patients_reported": {
+     "value": 1,
+     "span": "Danon’s disease (n = 1, LAMP2)"
+    },
+    "cohort_size_as_stated": {
+     "value": 10,
+     "span": "The study included 10 patients with CMP who had COVID-19"
+    },
+    "cites_prior_report_of_same_patients": {
+     "value": null,
+     "span": null
+    },
+    "prior_report_citation": {
+     "value": "not reported",
+     "span": null
+    }
+   }
+  ],
+  "individuals": [
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "family_label_in_paper": {
+     "value": "not reported",
+     "span": null
+    },
+    "is_proband": {
+     "value": null,
+     "span": null
+    },
+    "sex": {
+     "value": "female",
+     "span": [
+      "Patient K, 44-year-old woman",
+      "| Sex | m | f"
+     ]
+    },
+    "age_at_onset_original_text": {
+     "value": "school age",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Since school age, the patient suffered from palpitations."
+     ]
+    },
+    "age_at_onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "age_at_last_evaluation_original_text": {
+     "value": "44-year-old",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "age_at_last_evaluation_iso8601": {
+     "value": "P44Y",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "age_at_diagnosis_original_text": {
+     "value": "not reported",
+     "span": null
+    },
+    "age_at_diagnosis_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "ethnicity_or_country": {
+     "value": "not reported",
+     "span": null
+    },
+    "consanguinity": {
+     "value": "not reported",
+     "span": null
+    },
+    "vital_status": {
+     "value": "alive",
+     "span": [
+      "Two deaths from end-stage heart failure with development of asystole were recorded in patients with AL amyloidosis. The remaining patients showed positive clinical dynamics",
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "| Sex | m | f",
+      "| Age | 44 | 44",
+      "| Clinical diagnosis | ARVC, hemochromatosis | Danone"
+     ]
+    },
+    "deceased_age_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "cause_of_death": {
+     "value": "not reported",
+     "span": null
+    },
+    "treatment_summary": {
+     "value": "radiofrequency ablation (August 2020, without full effect); cardiotropic and anti-inflammatory therapy: methylprednisolone 24 mg/day with gradual reduction to 2 mg/day, azathioprine 100 mg/day",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In August 2020, radiofrequency ablation (RFA) was performed without full effect.",
+      "Cardiotropic and anti-inflammatory therapy was prescribed (methylprednisolone 24 mg/day with gradual reduction to 2 mg/day, azathioprine 100 mg/day)."
+     ]
+    },
+    "disease_label_as_stated": {
+     "value": "Danon’s disease",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "According to the results of DNA diagnostics, a diagnosis of Danon’s disease was confirmed: the same pathogenic mutation in a heterozygous state was detected in the LAMP2 gene as in her son.",
+      "| Sex | m | f",
+      "| Age | 44 | 44",
+      "| Clinical diagnosis | ARVC, hemochromatosis | Danone"
+     ]
+    },
+    "clinical_diagnosis_basis": {
+     "value": "genetic testing (DNA diagnostics; Sanger sequencing of LAMP2) after endomyocardial biopsy for suspected storage disease",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "According to the results of DNA diagnostics, a diagnosis of Danon’s disease was confirmed: the same pathogenic mutation in a heterozygous state was detected in the LAMP2 gene as in her son.",
+      "For 2 patients with suspected syndromic diagnosis (Danon’s disease and hemochromatosis) capillary Sanger sequencing of the coding areas of the target genes (LAMP2 and HFE) was performed with the same instrument.",
+      "Coronary angiography did not reveal any abnormal findings, and an EMB was performed to rule out storage disease and/or myocarditis."
+     ]
+    },
+    "source_reference_in_review": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;)."
+     ]
+    },
+    "family_label_in_paper": {
+     "value": "not reported",
+     "span": null
+    },
+    "is_proband": {
+     "value": null,
+     "span": null
+    },
+    "sex": {
+     "value": "male",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;)."
+     ]
+    },
+    "age_at_onset_original_text": {
+     "value": "not reported",
+     "span": null
+    },
+    "age_at_onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "age_at_last_evaluation_original_text": {
+     "value": "not reported",
+     "span": null
+    },
+    "age_at_last_evaluation_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "age_at_diagnosis_original_text": {
+     "value": "not reported",
+     "span": null
+    },
+    "age_at_diagnosis_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "ethnicity_or_country": {
+     "value": "not reported",
+     "span": null
+    },
+    "consanguinity": {
+     "value": "not reported",
+     "span": null
+    },
+    "vital_status": {
+     "value": "deceased",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;).",
+      "He died at the age of 16 y.o. due to progressive heart failure."
+     ]
+    },
+    "deceased_age_iso8601": {
+     "value": "P16Y",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;).",
+      "He died at the age of 16 y.o. due to progressive heart failure."
+     ]
+    },
+    "cause_of_death": {
+     "value": "progressive heart failure",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;).",
+      "He died at the age of 16 y.o. due to progressive heart failure.",
+      "including confirmed Danon’s disease in the patient’s son (who died of end-stage heart failure)"
+     ]
+    },
+    "treatment_summary": {
+     "value": "not reported",
+     "span": null
+    },
+    "disease_label_as_stated": {
+     "value": "Danon’s disease",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;).",
+      "He died at the age of 16 y.o. due to progressive heart failure.",
+      "including confirmed Danon’s disease in the patient’s son (who died of end-stage heart failure)"
+     ]
+    },
+    "clinical_diagnosis_basis": {
+     "value": "genetic testing (pathogenic LAMP2 mutation)",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;)."
+     ]
+    },
+    "source_reference_in_review": {
+     "value": "not reported",
+     "span": null
+    }
+   }
+  ],
+  "variants": [
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "gene_symbol_as_stated": {
+     "value": "LAMP2",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "According to the results of DNA diagnostics, a diagnosis of Danon’s disease was confirmed: the same pathogenic mutation in a heterozygous state was detected in the LAMP2 gene as in her son."
+     ]
+    },
+    "variant_original_string": {
+     "value": "p.E298\n \nAfs*38",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "| Sex | m | f",
+      "| Age | 44 | 44",
+      "| Clinical diagnosis | ARVC, hemochromatosis | Danone",
+      "| Genetic findings | HFA | LAMP2 p.E298\n \nAfs*38"
+     ]
+    },
+    "transcript_as_stated": {
+     "value": "not reported",
+     "span": null
+    },
+    "cdna_hgvs_as_stated": {
+     "value": null,
+     "span": null
+    },
+    "protein_hgvs_as_stated": {
+     "value": "p.E298\n \nAfs*38",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "| Sex | m | f",
+      "| Age | 44 | 44",
+      "| Clinical diagnosis | ARVC, hemochromatosis | Danone",
+      "| Genetic findings | HFA | LAMP2 p.E298\n \nAfs*38"
+     ]
+    },
+    "genomic_coordinates_as_stated": {
+     "value": "chrX:119576459_119576489del",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;).",
+      "According to the results of DNA diagnostics, a diagnosis of Danon’s disease was confirmed: the same pathogenic mutation in a heterozygous state was detected in the LAMP2 gene as in her son."
+     ]
+    },
+    "variant_type_as_stated": {
+     "value": "not reported",
+     "span": null
+    },
+    "zygosity": {
+     "value": "heterozygous",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "According to the results of DNA diagnostics, a diagnosis of Danon’s disease was confirmed: the same pathogenic mutation in a heterozygous state was detected in the LAMP2 gene as in her son."
+     ]
+    },
+    "inheritance": {
+     "value": "not reported",
+     "span": null
+    },
+    "parental_testing_statement": {
+     "value": "not reported",
+     "span": null
+    },
+    "functional_evidence_statement": {
+     "value": "not reported",
+     "span": null
+    },
+    "pathogenicity_as_stated_by_authors": {
+     "value": "pathogenic",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "According to the results of DNA diagnostics, a diagnosis of Danon’s disease was confirmed: the same pathogenic mutation in a heterozygous state was detected in the LAMP2 gene as in her son."
+     ]
+    },
+    "acmg_criteria_as_stated": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "gene_symbol_as_stated": {
+     "value": "LAMP2",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;)."
+     ]
+    },
+    "variant_original_string": {
+     "value": "chrX:119576459_119576489del",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;)."
+     ]
+    },
+    "transcript_as_stated": {
+     "value": "not reported",
+     "span": null
+    },
+    "cdna_hgvs_as_stated": {
+     "value": null,
+     "span": null
+    },
+    "protein_hgvs_as_stated": {
+     "value": null,
+     "span": null
+    },
+    "genomic_coordinates_as_stated": {
+     "value": "chrX:119576459_119576489del",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;)."
+     ]
+    },
+    "variant_type_as_stated": {
+     "value": "not reported",
+     "span": null
+    },
+    "zygosity": {
+     "value": "not reported",
+     "span": null
+    },
+    "inheritance": {
+     "value": "inherited maternal",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;).",
+      "According to the results of DNA diagnostics, a diagnosis of Danon’s disease was confirmed: the same pathogenic mutation in a heterozygous state was detected in the LAMP2 gene as in her son."
+     ]
+    },
+    "parental_testing_statement": {
+     "value": "the same pathogenic LAMP2 mutation, in a heterozygous state, was detected in his mother (Patient K)",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;).",
+      "According to the results of DNA diagnostics, a diagnosis of Danon’s disease was confirmed: the same pathogenic mutation in a heterozygous state was detected in the LAMP2 gene as in her son."
+     ]
+    },
+    "functional_evidence_statement": {
+     "value": "not reported",
+     "span": null
+    },
+    "pathogenicity_as_stated_by_authors": {
+     "value": "pathogenic",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;)."
+     ]
+    },
+    "acmg_criteria_as_stated": {
+     "value": "not reported",
+     "span": null
+    }
+   }
+  ],
+  "phenotypic_features": [
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "palpitations",
+     "span": "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain."
+    },
+    "status": {
+     "value": "observed",
+     "span": "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain."
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain."
+    },
+    "onset_original_text": {
+     "value": "Since school age",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Since school age, the patient suffered from palpitations."
+     ]
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": "Palpitations",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": "HP:0001962",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "dyspnoea",
+     "span": "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain."
+    },
+    "status": {
+     "value": "observed",
+     "span": "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain."
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain."
+    },
+    "onset_original_text": {
+     "value": "Since 2017",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Since 2017, she had moderate dyspnoea, EF was 54%, frequent supraventricular extrasystoles were recorded on ECG."
+     ]
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": "moderate; on walking",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Since 2017, she had moderate dyspnoea, EF was 54%, frequent supraventricular extrasystoles were recorded on ECG."
+     ]
+    },
+    "hpo_label_candidate": {
+     "value": "Dyspnea",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": "HP:0002094",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "weakness on moderate exertion",
+     "span": "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain."
+    },
+    "status": {
+     "value": "observed",
+     "span": "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain."
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain."
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": null,
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": null,
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "frequent nonproductive cough",
+     "span": "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain."
+    },
+    "status": {
+     "value": "observed",
+     "span": "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain."
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain."
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": "Cough",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": "HP:0012735",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "weight gain",
+     "span": "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain."
+    },
+    "status": {
+     "value": "observed",
+     "span": "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain."
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain."
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": "Weight gain",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": null,
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "frequent supraventricular extrasystoles",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Since 2017, she had moderate dyspnoea, EF was 54%, frequent supraventricular extrasystoles were recorded on ECG.",
+      "HM recorded up to 14,000 supraventricular extrasystoles and 3000 polytopic PVCs."
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Since 2017, she had moderate dyspnoea, EF was 54%, frequent supraventricular extrasystoles were recorded on ECG.",
+      "HM recorded up to 14,000 supraventricular extrasystoles and 3000 polytopic PVCs."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Since 2017, she had moderate dyspnoea, EF was 54%, frequent supraventricular extrasystoles were recorded on ECG.",
+      "HM recorded up to 14,000 supraventricular extrasystoles and 3000 polytopic PVCs."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": "up to 14,000 supraventricular extrasystoles on HM",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "HM recorded up to 14,000 supraventricular extrasystoles and 3000 polytopic PVCs."
+     ]
+    },
+    "hpo_label_candidate": {
+     "value": "Supraventricular ectopy",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": null,
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "additional conduction pathway",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Electrophysiological study in 2018 showed no data for additional conduction pathway, tachycardia was not induced."
+     ]
+    },
+    "status": {
+     "value": "excluded",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Electrophysiological study in 2018 showed no data for additional conduction pathway, tachycardia was not induced."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Electrophysiological study in 2018 showed no data for additional conduction pathway, tachycardia was not induced."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": null,
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": null,
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "LV hypertrophy",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In 2018, EchoCG showed LV hypertrophy up to 17 mm and the condition was considered as HCM.",
+      "EchoCG demonstrated LV hypertrophy up to 12 mm, EDD 5.3 cm, EDV 124 mL, ESV 84 mL, EF 34–41%"
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In 2018, EchoCG showed LV hypertrophy up to 17 mm and the condition was considered as HCM.",
+      "EchoCG demonstrated LV hypertrophy up to 12 mm, EDD 5.3 cm, EDV 124 mL, ESV 84 mL, EF 34–41%"
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In 2018, EchoCG showed LV hypertrophy up to 17 mm and the condition was considered as HCM.",
+      "EchoCG demonstrated LV hypertrophy up to 12 mm, EDD 5.3 cm, EDV 124 mL, ESV 84 mL, EF 34–41%"
+     ]
+    },
+    "onset_original_text": {
+     "value": "In 2018",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In 2018, EchoCG showed LV hypertrophy up to 17 mm and the condition was considered as HCM."
+     ]
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": "up to 17 mm (2018); up to 12 mm on admission",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In 2018, EchoCG showed LV hypertrophy up to 17 mm and the condition was considered as HCM.",
+      "EchoCG demonstrated LV hypertrophy up to 12 mm, EDD 5.3 cm, EDV 124 mL, ESV 84 mL, EF 34–41%"
+     ]
+    },
+    "hpo_label_candidate": {
+     "value": "Left ventricular hypertrophy",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": "HP:0001712",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "evidence of LV hypertrophy on ECG",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "ECG showed frequent premature supraventricular contractions, no evidence of LV hypertrophy, flattened T waves."
+     ]
+    },
+    "status": {
+     "value": "excluded",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "ECG showed frequent premature supraventricular contractions, no evidence of LV hypertrophy, flattened T waves."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "ECG showed frequent premature supraventricular contractions, no evidence of LV hypertrophy, flattened T waves."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": null,
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": null,
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "atrial flutter",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In 2019, ECG showed atrial flutter and AF."
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In 2019, ECG showed atrial flutter and AF."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In 2019, ECG showed atrial flutter and AF."
+     ]
+    },
+    "onset_original_text": {
+     "value": "In 2019",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In 2019, ECG showed atrial flutter and AF."
+     ]
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": "Atrial flutter",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": "HP:0004749",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "AF",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In 2019, ECG showed atrial flutter and AF."
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In 2019, ECG showed atrial flutter and AF."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In 2019, ECG showed atrial flutter and AF."
+     ]
+    },
+    "onset_original_text": {
+     "value": "In 2019",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In 2019, ECG showed atrial flutter and AF."
+     ]
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": "Atrial fibrillation",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": "HP:0005110",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "CHF decompensation",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In June 2021, during hospitalisation for CHF decompensation, she had bilateral hydrothorax, EF 45%, frequent PVCs and non-sustained VT."
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In June 2021, during hospitalisation for CHF decompensation, she had bilateral hydrothorax, EF 45%, frequent PVCs and non-sustained VT."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In June 2021, during hospitalisation for CHF decompensation, she had bilateral hydrothorax, EF 45%, frequent PVCs and non-sustained VT."
+     ]
+    },
+    "onset_original_text": {
+     "value": "In June 2021",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In June 2021, during hospitalisation for CHF decompensation, she had bilateral hydrothorax, EF 45%, frequent PVCs and non-sustained VT."
+     ]
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": "Congestive heart failure",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": null,
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "bilateral hydrothorax",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In June 2021, during hospitalisation for CHF decompensation, she had bilateral hydrothorax, EF 45%, frequent PVCs and non-sustained VT."
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In June 2021, during hospitalisation for CHF decompensation, she had bilateral hydrothorax, EF 45%, frequent PVCs and non-sustained VT."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In June 2021, during hospitalisation for CHF decompensation, she had bilateral hydrothorax, EF 45%, frequent PVCs and non-sustained VT."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": "Pleural effusion",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": "HP:0002202",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "frequent PVCs",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In June 2021, during hospitalisation for CHF decompensation, she had bilateral hydrothorax, EF 45%, frequent PVCs and non-sustained VT.",
+      "HM recorded up to 14,000 supraventricular extrasystoles and 3000 polytopic PVCs."
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In June 2021, during hospitalisation for CHF decompensation, she had bilateral hydrothorax, EF 45%, frequent PVCs and non-sustained VT.",
+      "HM recorded up to 14,000 supraventricular extrasystoles and 3000 polytopic PVCs."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In June 2021, during hospitalisation for CHF decompensation, she had bilateral hydrothorax, EF 45%, frequent PVCs and non-sustained VT.",
+      "HM recorded up to 14,000 supraventricular extrasystoles and 3000 polytopic PVCs."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": "3000 polytopic PVCs on HM",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "HM recorded up to 14,000 supraventricular extrasystoles and 3000 polytopic PVCs."
+     ]
+    },
+    "hpo_label_candidate": {
+     "value": "Premature ventricular contraction",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": "HP:0006682",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "non-sustained VT",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In June 2021, during hospitalisation for CHF decompensation, she had bilateral hydrothorax, EF 45%, frequent PVCs and non-sustained VT."
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In June 2021, during hospitalisation for CHF decompensation, she had bilateral hydrothorax, EF 45%, frequent PVCs and non-sustained VT."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In June 2021, during hospitalisation for CHF decompensation, she had bilateral hydrothorax, EF 45%, frequent PVCs and non-sustained VT."
+     ]
+    },
+    "onset_original_text": {
+     "value": "In June 2021",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In June 2021, during hospitalisation for CHF decompensation, she had bilateral hydrothorax, EF 45%, frequent PVCs and non-sustained VT."
+     ]
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": "Nonsustained ventricular tachycardia",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": null,
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "EF 34–41%",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "EchoCG demonstrated LV hypertrophy up to 12 mm, EDD 5.3 cm, EDV 124 mL, ESV 84 mL, EF 34–41%"
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "EchoCG demonstrated LV hypertrophy up to 12 mm, EDD 5.3 cm, EDV 124 mL, ESV 84 mL, EF 34–41%"
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "EchoCG demonstrated LV hypertrophy up to 12 mm, EDD 5.3 cm, EDV 124 mL, ESV 84 mL, EF 34–41%"
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": "EF 54% (2017), EF 45% (June 2021), EF 34–41% on admission; LVEF 49% 8 months later",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Since 2017, she had moderate dyspnoea, EF was 54%, frequent supraventricular extrasystoles were recorded on ECG.",
+      "In June 2021, during hospitalisation for CHF decompensation, she had bilateral hydrothorax, EF 45%, frequent PVCs and non-sustained VT.",
+      "EchoCG demonstrated LV hypertrophy up to 12 mm, EDD 5.3 cm, EDV 124 mL, ESV 84 mL, EF 34–41%",
+      "On EchoCG 8 months later, the LVEF was 49% and no signs of pulmonary hypertension were observed."
+     ]
+    },
+    "hpo_label_candidate": {
+     "value": "Reduced ejection fraction",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": "HP:0012664",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "abnormal findings on coronary angiography",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Coronary angiography did not reveal any abnormal findings, and an EMB was performed to rule out storage disease and/or myocarditis."
+     ]
+    },
+    "status": {
+     "value": "excluded",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Coronary angiography did not reveal any abnormal findings, and an EMB was performed to rule out storage disease and/or myocarditis."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Coronary angiography did not reveal any abnormal findings, and an EMB was performed to rule out storage disease and/or myocarditis."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": null,
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": null,
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "obesity",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "On admission, physical examination revealed obesity (BMI 35.6 kg/m^2) and oedema of the shins; no rales on lung auscultation."
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "On admission, physical examination revealed obesity (BMI 35.6 kg/m^2) and oedema of the shins; no rales on lung auscultation."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "On admission, physical examination revealed obesity (BMI 35.6 kg/m^2) and oedema of the shins; no rales on lung auscultation."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": "BMI 35.6 kg/m^2",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "On admission, physical examination revealed obesity (BMI 35.6 kg/m^2) and oedema of the shins; no rales on lung auscultation."
+     ]
+    },
+    "hpo_label_candidate": {
+     "value": "Obesity",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": "HP:0001513",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "oedema of the shins",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "On admission, physical examination revealed obesity (BMI 35.6 kg/m^2) and oedema of the shins; no rales on lung auscultation."
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "On admission, physical examination revealed obesity (BMI 35.6 kg/m^2) and oedema of the shins; no rales on lung auscultation."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "On admission, physical examination revealed obesity (BMI 35.6 kg/m^2) and oedema of the shins; no rales on lung auscultation."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": "Edema of the lower limbs",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": null,
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "rales on lung auscultation",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "On admission, physical examination revealed obesity (BMI 35.6 kg/m^2) and oedema of the shins; no rales on lung auscultation."
+     ]
+    },
+    "status": {
+     "value": "excluded",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "On admission, physical examination revealed obesity (BMI 35.6 kg/m^2) and oedema of the shins; no rales on lung auscultation."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "On admission, physical examination revealed obesity (BMI 35.6 kg/m^2) and oedema of the shins; no rales on lung auscultation."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": null,
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": null,
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "muffled heart sounds",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Heart sounds were rhythmic, muffled, and single PVCs were heard; HR 105 d/min, BP 110/80 mmHg."
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Heart sounds were rhythmic, muffled, and single PVCs were heard; HR 105 d/min, BP 110/80 mmHg."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Heart sounds were rhythmic, muffled, and single PVCs were heard; HR 105 d/min, BP 110/80 mmHg."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": null,
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": null,
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "enlarged liver",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "The liver and spleen were not enlarged."
+     ]
+    },
+    "status": {
+     "value": "excluded",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "The liver and spleen were not enlarged."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "The liver and spleen were not enlarged."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": "Hepatomegaly",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": "HP:0002240",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "enlarged spleen",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "The liver and spleen were not enlarged."
+     ]
+    },
+    "status": {
+     "value": "excluded",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "The liver and spleen were not enlarged."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "The liver and spleen were not enlarged."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": "Splenomegaly",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": "HP:0001744",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "hypochromic anaemia",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In blood tests—hypochromic anaemia (Hb 114 g/l), C-reactive protein 8 mg/l, Ab to antigens (Ag) of cardiomyocyte nuclei—1:40 (N—abs); Ab to cardiac conductive fibres Ag—1:160 (N ≤ 1:40)."
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In blood tests—hypochromic anaemia (Hb 114 g/l), C-reactive protein 8 mg/l, Ab to antigens (Ag) of cardiomyocyte nuclei—1:40 (N—abs); Ab to cardiac conductive fibres Ag—1:160 (N ≤ 1:40)."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In blood tests—hypochromic anaemia (Hb 114 g/l), C-reactive protein 8 mg/l, Ab to antigens (Ag) of cardiomyocyte nuclei—1:40 (N—abs); Ab to cardiac conductive fibres Ag—1:160 (N ≤ 1:40)."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": "Hb 114 g/l",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In blood tests—hypochromic anaemia (Hb 114 g/l), C-reactive protein 8 mg/l, Ab to antigens (Ag) of cardiomyocyte nuclei—1:40 (N—abs); Ab to cardiac conductive fibres Ag—1:160 (N ≤ 1:40)."
+     ]
+    },
+    "hpo_label_candidate": {
+     "value": "Hypochromic anemia",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": "HP:0001931",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "elevated Ab to cardiac conductive fibres Ag",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In blood tests—hypochromic anaemia (Hb 114 g/l), C-reactive protein 8 mg/l, Ab to antigens (Ag) of cardiomyocyte nuclei—1:40 (N—abs); Ab to cardiac conductive fibres Ag—1:160 (N ≤ 1:40)."
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In blood tests—hypochromic anaemia (Hb 114 g/l), C-reactive protein 8 mg/l, Ab to antigens (Ag) of cardiomyocyte nuclei—1:40 (N—abs); Ab to cardiac conductive fibres Ag—1:160 (N ≤ 1:40)."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In blood tests—hypochromic anaemia (Hb 114 g/l), C-reactive protein 8 mg/l, Ab to antigens (Ag) of cardiomyocyte nuclei—1:40 (N—abs); Ab to cardiac conductive fibres Ag—1:160 (N ≤ 1:40)."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": "1:160 (N ≤ 1:40)",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In blood tests—hypochromic anaemia (Hb 114 g/l), C-reactive protein 8 mg/l, Ab to antigens (Ag) of cardiomyocyte nuclei—1:40 (N—abs); Ab to cardiac conductive fibres Ag—1:160 (N ≤ 1:40)."
+     ]
+    },
+    "hpo_label_candidate": {
+     "value": null,
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": null,
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "Ab to antigens (Ag) of cardiomyocyte nuclei",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In blood tests—hypochromic anaemia (Hb 114 g/l), C-reactive protein 8 mg/l, Ab to antigens (Ag) of cardiomyocyte nuclei—1:40 (N—abs); Ab to cardiac conductive fibres Ag—1:160 (N ≤ 1:40)."
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In blood tests—hypochromic anaemia (Hb 114 g/l), C-reactive protein 8 mg/l, Ab to antigens (Ag) of cardiomyocyte nuclei—1:40 (N—abs); Ab to cardiac conductive fibres Ag—1:160 (N ≤ 1:40)."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In blood tests—hypochromic anaemia (Hb 114 g/l), C-reactive protein 8 mg/l, Ab to antigens (Ag) of cardiomyocyte nuclei—1:40 (N—abs); Ab to cardiac conductive fibres Ag—1:160 (N ≤ 1:40)."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": "1:40 (N—abs)",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In blood tests—hypochromic anaemia (Hb 114 g/l), C-reactive protein 8 mg/l, Ab to antigens (Ag) of cardiomyocyte nuclei—1:40 (N—abs); Ab to cardiac conductive fibres Ag—1:160 (N ≤ 1:40)."
+     ]
+    },
+    "hpo_label_candidate": {
+     "value": null,
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": null,
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "flattened T waves",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "ECG showed frequent premature supraventricular contractions, no evidence of LV hypertrophy, flattened T waves."
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "ECG showed frequent premature supraventricular contractions, no evidence of LV hypertrophy, flattened T waves."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "ECG showed frequent premature supraventricular contractions, no evidence of LV hypertrophy, flattened T waves."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": null,
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": null,
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "LV diastolic dysfunction of restrictive type",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "EchoCG demonstrated LV hypertrophy up to 12 mm, EDD 5.3 cm, EDV 124 mL, ESV 84 mL, EF 34–41%, VTI 9.5 cm, dp/dt 909 mm Hg, LV diastolic dysfunction of restrictive type (E/A 3.4, Dt 95 ms"
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "EchoCG demonstrated LV hypertrophy up to 12 mm, EDD 5.3 cm, EDV 124 mL, ESV 84 mL, EF 34–41%, VTI 9.5 cm, dp/dt 909 mm Hg, LV diastolic dysfunction of restrictive type (E/A 3.4, Dt 95 ms"
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "EchoCG demonstrated LV hypertrophy up to 12 mm, EDD 5.3 cm, EDV 124 mL, ESV 84 mL, EF 34–41%, VTI 9.5 cm, dp/dt 909 mm Hg, LV diastolic dysfunction of restrictive type (E/A 3.4, Dt 95 ms"
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": "E/A 3.4, Dt 95 ms",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "EchoCG demonstrated LV hypertrophy up to 12 mm, EDD 5.3 cm, EDV 124 mL, ESV 84 mL, EF 34–41%, VTI 9.5 cm, dp/dt 909 mm Hg, LV diastolic dysfunction of restrictive type (E/A 3.4, Dt 95 ms"
+     ]
+    },
+    "hpo_label_candidate": {
+     "value": null,
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": null,
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "active myocarditis",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Myocardial biopsy specimens (Figure 3a,c) revealed definite active myocarditis; typical small-vessel lesions in the form of endotheliitis were consistent with a coronavirus aetiology; no SARS-Cov-2 RNA or cardiotropic virus DNA was detected by PCR (one year after COVID-19)."
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Myocardial biopsy specimens (Figure 3a,c) revealed definite active myocarditis; typical small-vessel lesions in the form of endotheliitis were consistent with a coronavirus aetiology; no SARS-Cov-2 RNA or cardiotropic virus DNA was detected by PCR (one year after COVID-19)."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Myocardial biopsy specimens (Figure 3a,c) revealed definite active myocarditis; typical small-vessel lesions in the form of endotheliitis were consistent with a coronavirus aetiology; no SARS-Cov-2 RNA or cardiotropic virus DNA was detected by PCR (one year after COVID-19)."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": "definite active myocarditis on biopsy; post-COVID",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Myocardial biopsy specimens (Figure 3a,c) revealed definite active myocarditis; typical small-vessel lesions in the form of endotheliitis were consistent with a coronavirus aetiology; no SARS-Cov-2 RNA or cardiotropic virus DNA was detected by PCR (one year after COVID-19).",
+      "In October 2020, she had COVID-19, after which the patient noticed an increase in dyspnoea and palpitations.",
+      "Danon’s disease presented in our cohort, especially in women, is one of the phenocopies of HCM and its combination with post-COVID myocarditis is unique."
+     ]
+    },
+    "hpo_label_candidate": {
+     "value": "Myocarditis",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": "HP:0012819",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "small-vessel lesions in the form of endotheliitis",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Myocardial biopsy specimens (Figure 3a,c) revealed definite active myocarditis; typical small-vessel lesions in the form of endotheliitis were consistent with a coronavirus aetiology; no SARS-Cov-2 RNA or cardiotropic virus DNA was detected by PCR (one year after COVID-19)."
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Myocardial biopsy specimens (Figure 3a,c) revealed definite active myocarditis; typical small-vessel lesions in the form of endotheliitis were consistent with a coronavirus aetiology; no SARS-Cov-2 RNA or cardiotropic virus DNA was detected by PCR (one year after COVID-19)."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Myocardial biopsy specimens (Figure 3a,c) revealed definite active myocarditis; typical small-vessel lesions in the form of endotheliitis were consistent with a coronavirus aetiology; no SARS-Cov-2 RNA or cardiotropic virus DNA was detected by PCR (one year after COVID-19)."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": null,
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": null,
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "SARS-CoV-2 RNA in myocardium",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Myocardial biopsy specimens (Figure 3a,c) revealed definite active myocarditis; typical small-vessel lesions in the form of endotheliitis were consistent with a coronavirus aetiology; no SARS-Cov-2 RNA or cardiotropic virus DNA was detected by PCR (one year after COVID-19)."
+     ]
+    },
+    "status": {
+     "value": "excluded",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Myocardial biopsy specimens (Figure 3a,c) revealed definite active myocarditis; typical small-vessel lesions in the form of endotheliitis were consistent with a coronavirus aetiology; no SARS-Cov-2 RNA or cardiotropic virus DNA was detected by PCR (one year after COVID-19)."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Myocardial biopsy specimens (Figure 3a,c) revealed definite active myocarditis; typical small-vessel lesions in the form of endotheliitis were consistent with a coronavirus aetiology; no SARS-Cov-2 RNA or cardiotropic virus DNA was detected by PCR (one year after COVID-19)."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": null,
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": null,
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "SARS-CoV-2 proteins in myocardium (IHC)",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "| Sex | m | f",
+      "| Age | 44 | 44",
+      "| Clinical diagnosis | ARVC, hemochromatosis | Danone",
+      "| SARS-CoV-2 proteins, IHC, myocardium (+—positive; –—negative | + | +"
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "| Sex | m | f",
+      "| Age | 44 | 44",
+      "| Clinical diagnosis | ARVC, hemochromatosis | Danone",
+      "| SARS-CoV-2 proteins, IHC, myocardium (+—positive; –—negative | + | +"
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "| Sex | m | f",
+      "| Age | 44 | 44",
+      "| Clinical diagnosis | ARVC, hemochromatosis | Danone",
+      "| SARS-CoV-2 proteins, IHC, myocardium (+—positive; –—negative | + | +"
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": null,
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": null,
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "accumulation of PAS-positive substance in cardiomyocytes",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "According to the results of DNA diagnostics, a diagnosis of Danon’s disease was confirmed: the same pathogenic mutation in a heterozygous state was detected in the LAMP2 gene as in her son.",
+      "Myocardial biopsy specimens (Figure 3a,c) revealed definite active myocarditis; typical small-vessel lesions in the form of endotheliitis were consistent with a coronavirus aetiology; no SARS-Cov-2 RNA or cardiotropic virus DNA was detected by PCR (one year after COVID-19).",
+      "PAS reaction ((c), accumulation of PAS-positive substance in cardiomyocytes in a patient with Danon’s disease)"
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "According to the results of DNA diagnostics, a diagnosis of Danon’s disease was confirmed: the same pathogenic mutation in a heterozygous state was detected in the LAMP2 gene as in her son.",
+      "Myocardial biopsy specimens (Figure 3a,c) revealed definite active myocarditis; typical small-vessel lesions in the form of endotheliitis were consistent with a coronavirus aetiology; no SARS-Cov-2 RNA or cardiotropic virus DNA was detected by PCR (one year after COVID-19).",
+      "PAS reaction ((c), accumulation of PAS-positive substance in cardiomyocytes in a patient with Danon’s disease)"
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "According to the results of DNA diagnostics, a diagnosis of Danon’s disease was confirmed: the same pathogenic mutation in a heterozygous state was detected in the LAMP2 gene as in her son.",
+      "Myocardial biopsy specimens (Figure 3a,c) revealed definite active myocarditis; typical small-vessel lesions in the form of endotheliitis were consistent with a coronavirus aetiology; no SARS-Cov-2 RNA or cardiotropic virus DNA was detected by PCR (one year after COVID-19).",
+      "PAS reaction ((c), accumulation of PAS-positive substance in cardiomyocytes in a patient with Danon’s disease)"
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": null,
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": null,
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "subepicardial late gadolinium enhancement (LGE)",
+     "span": [
+      "All patients underwent cardiac MRI (Figure 2).",
+      "Nevertheless, all patients showed subepicardial late gadolinium enhancement (LGE) typical of myocarditis and no signs of oedema were observed.",
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "| Sex | m | f",
+      "| Age | 44 | 44",
+      "| Clinical diagnosis | ARVC, hemochromatosis | Danone",
+      "| MRI (+ numbers proportional to myocarditis signs intensity) | ++ | ++"
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "All patients underwent cardiac MRI (Figure 2).",
+      "Nevertheless, all patients showed subepicardial late gadolinium enhancement (LGE) typical of myocarditis and no signs of oedema were observed.",
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "| Sex | m | f",
+      "| Age | 44 | 44",
+      "| Clinical diagnosis | ARVC, hemochromatosis | Danone",
+      "| MRI (+ numbers proportional to myocarditis signs intensity) | ++ | ++"
+     ]
+    },
+    "evidence_basis": {
+     "value": "inferred from group statement",
+     "span": [
+      "All patients underwent cardiac MRI (Figure 2).",
+      "Nevertheless, all patients showed subepicardial late gadolinium enhancement (LGE) typical of myocarditis and no signs of oedema were observed.",
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "| Sex | m | f",
+      "| Age | 44 | 44",
+      "| Clinical diagnosis | ARVC, hemochromatosis | Danone",
+      "| MRI (+ numbers proportional to myocarditis signs intensity) | ++ | ++"
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": null,
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": null,
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "feature_text_as_stated": {
+     "value": "pulmonary hypertension",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "On EchoCG 8 months later, the LVEF was 49% and no signs of pulmonary hypertension were observed."
+     ]
+    },
+    "status": {
+     "value": "excluded",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "On EchoCG 8 months later, the LVEF was 49% and no signs of pulmonary hypertension were observed."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "On EchoCG 8 months later, the LVEF was 49% and no signs of pulmonary hypertension were observed."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": "Pulmonary hypertension",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": "HP:0002092",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "feature_text_as_stated": {
+     "value": "HCM",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;)."
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;)."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;)."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": "Hypertrophic cardiomyopathy",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": "HP:0001639",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "feature_text_as_stated": {
+     "value": "Wolf–Parkinson–White phenomenon",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;)."
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;)."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;)."
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": "Wolff-Parkinson-White syndrome",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": "HP:0001716",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "feature_text_as_stated": {
+     "value": "progressive heart failure",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;).",
+      "He died at the age of 16 y.o. due to progressive heart failure.",
+      "including confirmed Danon’s disease in the patient’s son (who died of end-stage heart failure)"
+     ]
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;).",
+      "He died at the age of 16 y.o. due to progressive heart failure.",
+      "including confirmed Danon’s disease in the patient’s son (who died of end-stage heart failure)"
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;).",
+      "He died at the age of 16 y.o. due to progressive heart failure.",
+      "including confirmed Danon’s disease in the patient’s son (who died of end-stage heart failure)"
+     ]
+    },
+    "onset_original_text": {
+     "value": null,
+     "span": null
+    },
+    "onset_iso8601": {
+     "value": null,
+     "span": null
+    },
+    "severity_or_detail": {
+     "value": null,
+     "span": null
+    },
+    "hpo_label_candidate": {
+     "value": "Heart failure",
+     "span": null
+    },
+    "hpo_id_candidate": {
+     "value": "HP:0001635",
+     "span": null
+    }
+   }
+  ],
+  "phenotype_checklist": [
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "checklist_feature": {
+     "value": "left ventricular hypertrophy",
+     "span": null
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In 2018, EchoCG showed LV hypertrophy up to 17 mm and the condition was considered as HCM.",
+      "EchoCG demonstrated LV hypertrophy up to 12 mm, EDD 5.3 cm, EDV 124 mL, ESV 84 mL, EF 34–41%"
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In 2018, EchoCG showed LV hypertrophy up to 17 mm and the condition was considered as HCM.",
+      "EchoCG demonstrated LV hypertrophy up to 12 mm, EDD 5.3 cm, EDV 124 mL, ESV 84 mL, EF 34–41%"
+     ]
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "checklist_feature": {
+     "value": "dilated or hypokinetic left ventricle (reduced ejection fraction)",
+     "span": null
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "EchoCG demonstrated LV hypertrophy up to 12 mm, EDD 5.3 cm, EDV 124 mL, ESV 84 mL, EF 34–41%"
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "EchoCG demonstrated LV hypertrophy up to 12 mm, EDD 5.3 cm, EDV 124 mL, ESV 84 mL, EF 34–41%"
+     ]
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "checklist_feature": {
+     "value": "heart failure",
+     "span": null
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In June 2021, during hospitalisation for CHF decompensation, she had bilateral hydrothorax, EF 45%, frequent PVCs and non-sustained VT."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In June 2021, during hospitalisation for CHF decompensation, she had bilateral hydrothorax, EF 45%, frequent PVCs and non-sustained VT."
+     ]
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "checklist_feature": {
+     "value": "right ventricular hypertrophy",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "checklist_feature": {
+     "value": "left ventricular outflow tract obstruction",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "checklist_feature": {
+     "value": "late gadolinium enhancement on cardiac MRI",
+     "span": null
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "All patients underwent cardiac MRI (Figure 2).",
+      "Nevertheless, all patients showed subepicardial late gadolinium enhancement (LGE) typical of myocarditis and no signs of oedema were observed.",
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "| Sex | m | f",
+      "| Age | 44 | 44",
+      "| Clinical diagnosis | ARVC, hemochromatosis | Danone",
+      "| MRI (+ numbers proportional to myocarditis signs intensity) | ++ | ++"
+     ]
+    },
+    "evidence_basis": {
+     "value": "inferred from group statement",
+     "span": [
+      "All patients underwent cardiac MRI (Figure 2).",
+      "Nevertheless, all patients showed subepicardial late gadolinium enhancement (LGE) typical of myocarditis and no signs of oedema were observed.",
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "| Sex | m | f",
+      "| Age | 44 | 44",
+      "| Clinical diagnosis | ARVC, hemochromatosis | Danone",
+      "| MRI (+ numbers proportional to myocarditis signs intensity) | ++ | ++"
+     ]
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "checklist_feature": {
+     "value": "ventricular pre-excitation (short PR, delta wave or Wolff-Parkinson-White)",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "checklist_feature": {
+     "value": "atrioventricular block",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "checklist_feature": {
+     "value": "supraventricular tachycardia (atrial fibrillation or flutter)",
+     "span": null
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In 2019, ECG showed atrial flutter and AF."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In 2019, ECG showed atrial flutter and AF."
+     ]
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "checklist_feature": {
+     "value": "ventricular tachycardia or fibrillation",
+     "span": null
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In June 2021, during hospitalisation for CHF decompensation, she had bilateral hydrothorax, EF 45%, frequent PVCs and non-sustained VT."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "In June 2021, during hospitalisation for CHF decompensation, she had bilateral hydrothorax, EF 45%, frequent PVCs and non-sustained VT."
+     ]
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "checklist_feature": {
+     "value": "proximal muscle weakness (skeletal myopathy)",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "checklist_feature": {
+     "value": "elevated creatine kinase",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "checklist_feature": {
+     "value": "intellectual disability, cognitive impairment or learning difficulties",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "checklist_feature": {
+     "value": "developmental delay (including delayed motor milestones)",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "checklist_feature": {
+     "value": "attention deficit disorder or ADHD",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "checklist_feature": {
+     "value": "mood or anxiety disorder",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "checklist_feature": {
+     "value": "pigmentary retinopathy or retinal dystrophy",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "checklist_feature": {
+     "value": "myopia",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "checklist_feature": {
+     "value": "elevated liver enzymes (transaminases)",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "Patient K",
+     "span": "Patient K, 44-year-old woman"
+    },
+    "checklist_feature": {
+     "value": "hepatomegaly",
+     "span": null
+    },
+    "status": {
+     "value": "excluded",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "The liver and spleen were not enlarged."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "The liver and spleen were not enlarged."
+     ]
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "checklist_feature": {
+     "value": "left ventricular hypertrophy",
+     "span": null
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;)."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;)."
+     ]
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "checklist_feature": {
+     "value": "dilated or hypokinetic left ventricle (reduced ejection fraction)",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "checklist_feature": {
+     "value": "heart failure",
+     "span": null
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;).",
+      "He died at the age of 16 y.o. due to progressive heart failure."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;).",
+      "He died at the age of 16 y.o. due to progressive heart failure."
+     ]
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "checklist_feature": {
+     "value": "right ventricular hypertrophy",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "checklist_feature": {
+     "value": "left ventricular outflow tract obstruction",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "checklist_feature": {
+     "value": "late gadolinium enhancement on cardiac MRI",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "checklist_feature": {
+     "value": "ventricular pre-excitation (short PR, delta wave or Wolff-Parkinson-White)",
+     "span": null
+    },
+    "status": {
+     "value": "observed",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;)."
+     ]
+    },
+    "evidence_basis": {
+     "value": "stated for this individual",
+     "span": [
+      "Patient K, 44-year-old woman, was admitted on 8 September 2021 with complaints of palpitations, weakness on moderate exertion, dyspnoea on walking, frequent nonproductive cough and weight gain.",
+      "Family history is burdened: patient’s father died suddenly at the age of 60 y.o.; her first son was diagnosed with HCM and Wolf–Parkinson–White phenomenon, pathogenic mutation was revealed on the 7th exon of the LAMP2 gene (chrX:119576459_119576489del;)."
+     ]
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "checklist_feature": {
+     "value": "atrioventricular block",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "checklist_feature": {
+     "value": "supraventricular tachycardia (atrial fibrillation or flutter)",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "checklist_feature": {
+     "value": "ventricular tachycardia or fibrillation",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "checklist_feature": {
+     "value": "proximal muscle weakness (skeletal myopathy)",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "checklist_feature": {
+     "value": "elevated creatine kinase",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "checklist_feature": {
+     "value": "intellectual disability, cognitive impairment or learning difficulties",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "checklist_feature": {
+     "value": "developmental delay (including delayed motor milestones)",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "checklist_feature": {
+     "value": "attention deficit disorder or ADHD",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "checklist_feature": {
+     "value": "mood or anxiety disorder",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "checklist_feature": {
+     "value": "pigmentary retinopathy or retinal dystrophy",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "checklist_feature": {
+     "value": "myopia",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "checklist_feature": {
+     "value": "elevated liver enzymes (transaminases)",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   },
+   {
+    "pmid": {
+     "value": "39202422",
+     "span": "PMID: 39202422"
+    },
+    "individual_label_in_paper": {
+     "value": "first son of Patient K",
+     "span": "her first son was diagnosed with HCM"
+    },
+    "checklist_feature": {
+     "value": "hepatomegaly",
+     "span": null
+    },
+    "status": {
+     "value": "not reported",
+     "span": null
+    },
+    "evidence_basis": {
+     "value": "not reported",
+     "span": null
+    }
+   }
+  ]
+ }
+}
