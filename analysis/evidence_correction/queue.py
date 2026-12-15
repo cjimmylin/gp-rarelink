@@ -9,10 +9,11 @@ notification, so it is easy to lose count. This keeps the count on disk.
   queue.py status                                launched and unfinished, waiting, finished
 State: <scratch>/ec/queue.json. A task counts as finished when the output file named in its task text exists.
 """
-import json, re, sys
+import json, os, re, sys
 from pathlib import Path
 
-STATE = Path("/tmp/claude-0/-home-user/07e302f5-b5ba-503c-8436-83fa8150f4dc/scratchpad/ec/queue.json")
+# the state file lives in the session's scratch folder, which changes with the container: set EC_QUEUE_STATE
+STATE = Path(os.environ.get("EC_QUEUE_STATE") or "/tmp/claude-0/s/411644127185/scratchpad/ec/queue.json")
 LIMIT = 20
 
 
