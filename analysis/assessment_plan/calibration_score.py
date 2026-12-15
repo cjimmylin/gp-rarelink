@@ -126,13 +126,16 @@ def main() -> int:
     ap.add_argument("--date", required=True)
     a = ap.parse_args()
     reference = json.loads((PRIV / "calibration_set/reference.json").read_text())
-    rule = json.loads((PRIV / "set_rule.json").read_text())
+    rule_file = PRIV / "set_rule.json"
+    rule = json.loads(rule_file.read_text()) if rule_file.exists() else None
     field = {}
     for f in sorted(PRIV.glob("audit_candidates*/sample.csv")):
         import csv
         for r in csv.DictReader(f.open(newline="")):
             field[r["item_id"]] = r["field"]
-    capped = {c for c in reference if field[c] == rule["cap_field"]}
+    # Without the private rule file or the candidates' fields (e.g. in a new container), the capped-kind
+    # breakdown is left out; the floor and every other count are unchanged.
+    capped = {c for c in reference if field.get(c) == rule["cap_field"]} if rule and all(c in field for c in reference) else None
     earlier = [json.loads(p.read_text()) for p in (PRIV / "superseded_first_set/calibration_set/reference.json", PRIV / "calibration_set_amendment1/reference.json") if p.exists()]
     common = set(reference).intersection(*[set(e) for e in earlier]) if earlier else None
     labels, times, missing = {}, {}, []
