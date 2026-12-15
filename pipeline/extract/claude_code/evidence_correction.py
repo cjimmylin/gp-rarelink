@@ -75,11 +75,14 @@ CHECK = "evidence_check_v1"
 #   1.5 (2026-12-14, Danon) adds arrows beside a measurement: in a table of measurements "↑" shows the value raised above
 #       its reference range and "↓" reduced below it, with the header line, the row label and the person's cell quoted. It only
 #       relaxes 1.4, and the claims it concerns go through a repair round (so a new check), so every 1.4 verdict stands.
-RULES = "1.5"
+#   1.6 (2026-12-15, Jimmy, D-57) adds two things he decided after the round: a heading printed above one person's case
+#       description identifies that person for the sentences under it, and in a paper about one disease gene the gene
+#       symbol holds for a reported or cited patient with a variant of that disease. Both only relax what came before.
+RULES = "1.6"
 
 
 def verdict_stands(chunk_rules: str, verdict: str, relative: bool) -> bool:
-    if chunk_rules in (RULES, "1.2", "1.3", "1.4"):
+    if chunk_rules in (RULES, "1.2", "1.3", "1.4", "1.5"):
         return True
     if chunk_rules == "1.1":
         return not (relative and verdict == "supported")
