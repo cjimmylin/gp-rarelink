@@ -19,7 +19,7 @@ import argparse, collections, csv, glob, json, os, re
 
 W = dict(input_tokens=1, c5=1.25, c1h=2.0, cache_read_input_tokens=0.1, output_tokens=5)
 RATE = 5.996
-LAUNCH = re.compile(r"/ec/([a-z0-9]+)/([a-z0-9]+)/launch_(correct|check)(\d*)/([^\"\\\s]+)\.txt")
+LAUNCH = re.compile(r"/ec/(?:real/)?([a-z0-9]+)/([a-z0-9]+)/launch_(correct|check)(\d*)/([^\"\\\s]+)\.txt")
 
 
 def main():
