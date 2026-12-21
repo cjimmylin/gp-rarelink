@@ -27,8 +27,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", required=True)
     ap.add_argument("--costs", required=True)
+    ap.add_argument("--costs-d57", help="helper cost summary of the D-57 round (rounds 12 and 13 and their re-check), added as its own block")
     a = ap.parse_args()
     costs = json.loads((ROOT / a.costs).read_text())
+    costs57 = json.loads((ROOT / a.costs_d57).read_text()) if a.costs_d57 else None
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     done = []
     for run in sorted((ROOT / "data/extracted").glob("*/ec1-*")):
@@ -60,6 +62,14 @@ def main():
             "helpers": {"stages": stages, "usd_estimate": round(sum(s["usd_estimate"] for s in stages), 2),
                         "note": "Estimated from helper transcripts with the weights in helper_costs.py; not a billing figure."},
         }
+        if costs57:
+            st57 = [x for x in costs57["stages"] if x["disease"] == disease and "ec1-" + x["run"] + "-" + disease == run.name]
+            man["decision"] = "D-56 and D-57 (DECISIONS.md), pre-registration deviations"
+            man["d57_round"] = {"what": ("One more round after Jimmy's answers of 2026-12-15: every claim the check had failed and that had "
+                                         "not had a repair went back once, and withdrawals for two reasons that rules 1.6 changed were looked at "
+                                         "again; the claims that came back with evidence were checked again."),
+                                "helpers": {"stages": st57, "usd_estimate": round(sum(x["usd_estimate"] for x in st57), 2),
+                                            "served_model": sorted(costs57.get("models", {}))}}
         out = ROOT / "runs" / run.name
         out.mkdir(parents=True, exist_ok=True)
         (out / "manifest.json").write_text(json.dumps(man, indent=1, ensure_ascii=False) + "\n")

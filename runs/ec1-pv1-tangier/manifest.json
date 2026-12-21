@@ -2,23 +2,23 @@
  "run_id": "ec1-pv1-tangier",
  "disease": "tangier",
  "source_run": "pv1-tangier",
- "decision": "D-56 (DECISIONS.md), a pre-registration deviation",
- "manifest_date": "2026-12-14",
- "repository_commit_when_written": "b75d2a2089753767b48eb4a93ab7dadd1dd18d5e",
+ "decision": "D-56 and D-57 (DECISIONS.md), pre-registration deviations",
+ "manifest_date": "2026-12-21",
+ "repository_commit_when_written": "6ea3d5a81fdcf4e268df1a5ea9ba43ab2fdabd08",
  "what_this_is": "The source run's values with their evidence corrected: quotes completed so that they show the value and who it is about, or the value withdrawn. No value was newly extracted. The source run is unchanged.",
  "served_model": [
   "claude-opus-5-5"
  ],
  "served_model_note": "Every helper of the correction round (all runs) reported this model in its transcript.",
  "files": {
-  "pipeline/extract/claude_code/evidence_correction.py": "b3ea9e8e08338ae7f2a10ce6f308ed5149aea99bb8299c61bce16f6f0caa979c",
-  "pipeline/extract/claude_code/prompts/evidence_correction_v1.md": "925a8ee125bd607d353b07a4a211524a9813c19a3cf6f0ee13c41cca4bf78a4b",
-  "pipeline/extract/claude_code/prompts/evidence_check_v1.md": "6b70076d4b9622c2b067154602d044c1cd1e0827def8f45eeb8714b27d1e3323",
+  "pipeline/extract/claude_code/evidence_correction.py": "9f11249ee49893dd9d6776a52d8962d44e60d41bcb659c599cf852393681f946",
+  "pipeline/extract/claude_code/prompts/evidence_correction_v1.md": "7303d0d1b268de5f8e4e0795b1ce3fb07b2f5db719e9227e8753121f24ccdfe1",
+  "pipeline/extract/claude_code/prompts/evidence_check_v1.md": "873e9dff022eb5861f1910d6d596ab27863af769eb320879a746806e90d25d0f",
   "analysis/evidence_correction/launch/correct_v1.txt": "ec9cf97e4e7121f0c66a0da5c649d20f162fc3462cab70a2dc03d11b82f6df8c",
   "analysis/evidence_correction/launch/check_v1.txt": "cd9b569bb944c3e97ef23a7ee7c48b760fb192db5fe8d5c48a5cd4d2ba5de4ac"
  },
  "note_on_files": "The two instruction files gained rules while the runs were under way (check rules 1.0 to 1.5; DECISIONS.md, D-56). The hashes are of the files as they stood when this manifest was written.",
- "check_rules": "evidence_check_v1.md (rules 1.3)",
+ "check_rules": "evidence_check_v1.md (rules 1.6)",
  "papers_not_corrected": [],
  "correction": {
   "claims_reviewed": 4830,
@@ -53,17 +53,17 @@
   "judged": 4817,
   "verdicts": {
    "not_judged": 11926,
-   "supported": 4806,
-   "partially_supported": 10,
-   "unsupported": 1
+   "supported": 4812,
+   "unsupported": 1,
+   "partially_supported": 4
   },
   "not_supported": {
-   "k": 11,
+   "k": 5,
    "n": 4817,
-   "share": 0.002284,
+   "share": 0.001038,
    "ci95": [
-    0.00114,
-    0.004082
+    0.000337,
+    0.002421
    ]
   },
   "unsupported_or_not_found": {
@@ -164,5 +164,49 @@
   ],
   "usd_estimate": 163.87,
   "note": "Estimated from helper transcripts with the weights in helper_costs.py; not a billing figure."
+ },
+ "d57_round": {
+  "what": "One more round after Jimmy's answers of 2026-12-15: every claim the check had failed and that had not had a repair went back once, and withdrawals for two reasons that rules 1.6 changed were looked at again; the claims that came back with evidence were checked again.",
+  "helpers": {
+   "stages": [
+    {
+     "disease": "tangier",
+     "run": "pv1",
+     "stage": "check",
+     "helpers": 1,
+     "usd_estimate": 1.36,
+     "usd_per_helper": 1.362,
+     "helpers_that_never_read_the_paper": 0,
+     "helpers_that_wrote_by_script": 0,
+     "helpers_that_read_other_files": 0
+    },
+    {
+     "disease": "tangier",
+     "run": "pv1",
+     "stage": "check_r12",
+     "helpers": 3,
+     "usd_estimate": 4.71,
+     "usd_per_helper": 1.57,
+     "helpers_that_never_read_the_paper": 0,
+     "helpers_that_wrote_by_script": 3,
+     "helpers_that_read_other_files": 0
+    },
+    {
+     "disease": "tangier",
+     "run": "pv1",
+     "stage": "correct_r12",
+     "helpers": 4,
+     "usd_estimate": 6.47,
+     "usd_per_helper": 1.619,
+     "helpers_that_never_read_the_paper": 0,
+     "helpers_that_wrote_by_script": 4,
+     "helpers_that_read_other_files": 0
+    }
+   ],
+   "usd_estimate": 12.54,
+   "served_model": [
+    "claude-opus-5-5"
+   ]
+  }
  }
 }

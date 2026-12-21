@@ -2,35 +2,35 @@
  "run_id": "ec1-pv1a2-lad1",
  "disease": "lad1",
  "source_run": "pv1a2-lad1",
- "decision": "D-56 (DECISIONS.md), a pre-registration deviation",
- "manifest_date": "2026-12-14",
- "repository_commit_when_written": "b75d2a2089753767b48eb4a93ab7dadd1dd18d5e",
+ "decision": "D-56 and D-57 (DECISIONS.md), pre-registration deviations",
+ "manifest_date": "2026-12-21",
+ "repository_commit_when_written": "6ea3d5a81fdcf4e268df1a5ea9ba43ab2fdabd08",
  "what_this_is": "The source run's values with their evidence corrected: quotes completed so that they show the value and who it is about, or the value withdrawn. No value was newly extracted. The source run is unchanged.",
  "served_model": [
   "claude-opus-5-5"
  ],
  "served_model_note": "Every helper of the correction round (all runs) reported this model in its transcript.",
  "files": {
-  "pipeline/extract/claude_code/evidence_correction.py": "b3ea9e8e08338ae7f2a10ce6f308ed5149aea99bb8299c61bce16f6f0caa979c",
-  "pipeline/extract/claude_code/prompts/evidence_correction_v1.md": "925a8ee125bd607d353b07a4a211524a9813c19a3cf6f0ee13c41cca4bf78a4b",
-  "pipeline/extract/claude_code/prompts/evidence_check_v1.md": "6b70076d4b9622c2b067154602d044c1cd1e0827def8f45eeb8714b27d1e3323",
+  "pipeline/extract/claude_code/evidence_correction.py": "9f11249ee49893dd9d6776a52d8962d44e60d41bcb659c599cf852393681f946",
+  "pipeline/extract/claude_code/prompts/evidence_correction_v1.md": "7303d0d1b268de5f8e4e0795b1ce3fb07b2f5db719e9227e8753121f24ccdfe1",
+  "pipeline/extract/claude_code/prompts/evidence_check_v1.md": "873e9dff022eb5861f1910d6d596ab27863af769eb320879a746806e90d25d0f",
   "analysis/evidence_correction/launch/correct_v1.txt": "ec9cf97e4e7121f0c66a0da5c649d20f162fc3462cab70a2dc03d11b82f6df8c",
   "analysis/evidence_correction/launch/check_v1.txt": "cd9b569bb944c3e97ef23a7ee7c48b760fb192db5fe8d5c48a5cd4d2ba5de4ac"
  },
  "note_on_files": "The two instruction files gained rules while the runs were under way (check rules 1.0 to 1.5; DECISIONS.md, D-56). The hashes are of the files as they stood when this manifest was written.",
- "check_rules": "evidence_check_v1.md (rules 1.5)",
+ "check_rules": "evidence_check_v1.md (rules 1.6)",
  "papers_not_corrected": [],
  "correction": {
   "claims_reviewed": 997,
   "actions": {
-   "keep": 178,
-   "complete": 751,
-   "revise": 8,
-   "withdraw": 60,
+   "keep": 176,
+   "complete": 753,
+   "revise": 10,
+   "withdraw": 58,
    "kept_original": 0
   },
   "withdraw_reasons": {
-   "not_stated": 40,
+   "not_stated": 38,
    "general_statement": 20
   },
   "script_rules": {
@@ -49,55 +49,55 @@
   "missing_in_last_round": 0
  },
  "check": {
-  "judged": 937,
+  "judged": 939,
   "verdicts": {
    "not_judged": 2175,
-   "supported": 927,
-   "partially_supported": 10
+   "supported": 936,
+   "partially_supported": 3
   },
   "not_supported": {
-   "k": 10,
-   "n": 937,
-   "share": 0.010672,
+   "k": 3,
+   "n": 939,
+   "share": 0.003195,
    "ci95": [
-    0.005129,
-    0.019539
+    0.000659,
+    0.009308
    ]
   },
   "unsupported_or_not_found": {
    "k": 0,
-   "n": 937,
+   "n": 939,
    "share": 0.0,
    "ci95": [
     0.0,
-    0.003929
+    0.003921
    ]
   },
   "who_not_shown": {
    "k": 0,
-   "n": 937,
+   "n": 939,
    "share": 0.0,
    "ci95": [
     0.0,
-    0.003929
+    0.003921
    ]
   },
   "value_not_shown": {
    "k": 0,
-   "n": 937,
+   "n": 939,
    "share": 0.0,
    "ci95": [
     0.0,
-    0.003929
+    0.003921
    ]
   },
   "misleading_in_paper": {
    "k": 0,
-   "n": 937,
+   "n": 939,
    "share": 0.0,
    "ci95": [
     0.0,
-    0.003929
+    0.003921
    ]
   },
   "missing": 0,
@@ -113,7 +113,7 @@
   },
   "final": {
    "run_id": "ec1-pv1a2-lad1",
-   "groups_judged": 509,
+   "groups_judged": 510,
    "split_groups": 0,
    "split_with_same_shared_quotes": 0,
    "claims_on_the_supported_side_of_those": 0
@@ -179,5 +179,38 @@
   ],
   "usd_estimate": 25.42,
   "note": "Estimated from helper transcripts with the weights in helper_costs.py; not a billing figure."
+ },
+ "d57_round": {
+  "what": "One more round after Jimmy's answers of 2026-12-15: every claim the check had failed and that had not had a repair went back once, and withdrawals for two reasons that rules 1.6 changed were looked at again; the claims that came back with evidence were checked again.",
+  "helpers": {
+   "stages": [
+    {
+     "disease": "lad1",
+     "run": "pv1a2",
+     "stage": "check",
+     "helpers": 4,
+     "usd_estimate": 5.27,
+     "usd_per_helper": 1.317,
+     "helpers_that_never_read_the_paper": 0,
+     "helpers_that_wrote_by_script": 3,
+     "helpers_that_read_other_files": 0
+    },
+    {
+     "disease": "lad1",
+     "run": "pv1a2",
+     "stage": "correct_r12",
+     "helpers": 4,
+     "usd_estimate": 4.93,
+     "usd_per_helper": 1.232,
+     "helpers_that_never_read_the_paper": 0,
+     "helpers_that_wrote_by_script": 4,
+     "helpers_that_read_other_files": 0
+    }
+   ],
+   "usd_estimate": 10.2,
+   "served_model": [
+    "claude-opus-5-5"
+   ]
+  }
  }
 }

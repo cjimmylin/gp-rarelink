@@ -2,107 +2,107 @@
  "run_id": "ec1-pv1-axd",
  "disease": "axd",
  "source_run": "pv1-axd",
- "decision": "D-56 (DECISIONS.md), a pre-registration deviation",
- "manifest_date": "2026-12-14",
- "repository_commit_when_written": "b75d2a2089753767b48eb4a93ab7dadd1dd18d5e",
+ "decision": "D-56 and D-57 (DECISIONS.md), pre-registration deviations",
+ "manifest_date": "2026-12-21",
+ "repository_commit_when_written": "6ea3d5a81fdcf4e268df1a5ea9ba43ab2fdabd08",
  "what_this_is": "The source run's values with their evidence corrected: quotes completed so that they show the value and who it is about, or the value withdrawn. No value was newly extracted. The source run is unchanged.",
  "served_model": [
   "claude-opus-5-5"
  ],
  "served_model_note": "Every helper of the correction round (all runs) reported this model in its transcript.",
  "files": {
-  "pipeline/extract/claude_code/evidence_correction.py": "b3ea9e8e08338ae7f2a10ce6f308ed5149aea99bb8299c61bce16f6f0caa979c",
-  "pipeline/extract/claude_code/prompts/evidence_correction_v1.md": "925a8ee125bd607d353b07a4a211524a9813c19a3cf6f0ee13c41cca4bf78a4b",
-  "pipeline/extract/claude_code/prompts/evidence_check_v1.md": "6b70076d4b9622c2b067154602d044c1cd1e0827def8f45eeb8714b27d1e3323",
+  "pipeline/extract/claude_code/evidence_correction.py": "9f11249ee49893dd9d6776a52d8962d44e60d41bcb659c599cf852393681f946",
+  "pipeline/extract/claude_code/prompts/evidence_correction_v1.md": "7303d0d1b268de5f8e4e0795b1ce3fb07b2f5db719e9227e8753121f24ccdfe1",
+  "pipeline/extract/claude_code/prompts/evidence_check_v1.md": "873e9dff022eb5861f1910d6d596ab27863af769eb320879a746806e90d25d0f",
   "analysis/evidence_correction/launch/correct_v1.txt": "ec9cf97e4e7121f0c66a0da5c649d20f162fc3462cab70a2dc03d11b82f6df8c",
   "analysis/evidence_correction/launch/check_v1.txt": "cd9b569bb944c3e97ef23a7ee7c48b760fb192db5fe8d5c48a5cd4d2ba5de4ac"
  },
  "note_on_files": "The two instruction files gained rules while the runs were under way (check rules 1.0 to 1.5; DECISIONS.md, D-56). The hashes are of the files as they stood when this manifest was written.",
- "check_rules": "evidence_check_v1.md (rules 1.3)",
+ "check_rules": "evidence_check_v1.md (rules 1.6)",
  "papers_not_corrected": [],
  "correction": {
   "claims_reviewed": 14403,
   "actions": {
-   "keep": 2189,
-   "complete": 12103,
-   "revise": 16,
-   "withdraw": 95,
+   "keep": 2164,
+   "complete": 12116,
+   "revise": 20,
+   "withdraw": 103,
    "kept_original": 0
   },
   "withdraw_reasons": {
-   "not_stated": 58,
-   "general_statement": 14,
-   "contradicted": 13,
-   "undefined_symbol": 5,
+   "not_stated": 68,
+   "general_statement": 13,
+   "contradicted": 11,
+   "undefined_symbol": 6,
    "hedged_absence": 5
   },
   "script_rules": {
    "rows_removed:publications": 0,
    "rows_removed:individuals": 0,
    "rows_removed:variants": 1,
-   "rows_removed:phenotypic_features": 20,
+   "rows_removed:phenotypic_features": 22,
    "rows_removed:phenotype_checklist": 0,
    "evidence_basis_set_from_who": 28,
    "iso_withdrawn_with_its_text": 6
   },
   "quote_chars_median": {
-   "before": 66,
+   "before": 67,
    "after": 202
   },
   "rejected_in_last_round": 0,
   "missing_in_last_round": 0
  },
  "check": {
-  "judged": 14294,
+  "judged": 14279,
   "verdicts": {
-   "not_judged": 26328,
-   "supported": 14202,
-   "partially_supported": 83,
-   "unsupported": 9
+   "not_judged": 26324,
+   "supported": 14261,
+   "partially_supported": 13,
+   "unsupported": 5
   },
   "not_supported": {
-   "k": 92,
-   "n": 14294,
-   "share": 0.006436,
+   "k": 18,
+   "n": 14279,
+   "share": 0.001261,
    "ci95": [
-    0.005192,
-    0.007888
+    0.000747,
+    0.001992
    ]
   },
   "unsupported_or_not_found": {
-   "k": 9,
-   "n": 14294,
-   "share": 0.00063,
-   "ci95": [
-    0.000288,
-    0.001195
-   ]
-  },
-  "who_not_shown": {
    "k": 5,
-   "n": 14294,
+   "n": 14279,
    "share": 0.00035,
    "ci95": [
     0.000114,
-    0.000816
+    0.000817
+   ]
+  },
+  "who_not_shown": {
+   "k": 4,
+   "n": 14279,
+   "share": 0.00028,
+   "ci95": [
+    7.6e-05,
+    0.000717
    ]
   },
   "value_not_shown": {
+   "k": 0,
+   "n": 14279,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.000258
+   ]
+  },
+  "misleading_in_paper": {
    "k": 1,
-   "n": 14294,
+   "n": 14279,
    "share": 7e-05,
    "ci95": [
     2e-06,
     0.00039
-   ]
-  },
-  "misleading_in_paper": {
-   "k": 3,
-   "n": 14294,
-   "share": 0.00021,
-   "ci95": [
-    4.3e-05,
-    0.000613
    ]
   },
   "missing": 0,
@@ -118,8 +118,8 @@
   },
   "final": {
    "run_id": "ec1-pv1-axd",
-   "groups_judged": 6987,
-   "split_groups": 0,
+   "groups_judged": 6975,
+   "split_groups": 1,
    "split_with_same_shared_quotes": 0,
    "claims_on_the_supported_side_of_those": 0
   }
@@ -173,5 +173,49 @@
   ],
   "usd_estimate": 271.8,
   "note": "Estimated from helper transcripts with the weights in helper_costs.py; not a billing figure."
+ },
+ "d57_round": {
+  "what": "One more round after Jimmy's answers of 2026-12-15: every claim the check had failed and that had not had a repair went back once, and withdrawals for two reasons that rules 1.6 changed were looked at again; the claims that came back with evidence were checked again.",
+  "helpers": {
+   "stages": [
+    {
+     "disease": "axd",
+     "run": "pv1",
+     "stage": "check",
+     "helpers": 5,
+     "usd_estimate": 4.5,
+     "usd_per_helper": 0.9,
+     "helpers_that_never_read_the_paper": 0,
+     "helpers_that_wrote_by_script": 4,
+     "helpers_that_read_other_files": 0
+    },
+    {
+     "disease": "axd",
+     "run": "pv1",
+     "stage": "check_r12",
+     "helpers": 30,
+     "usd_estimate": 33.38,
+     "usd_per_helper": 1.113,
+     "helpers_that_never_read_the_paper": 0,
+     "helpers_that_wrote_by_script": 19,
+     "helpers_that_read_other_files": 0
+    },
+    {
+     "disease": "axd",
+     "run": "pv1",
+     "stage": "correct_r12",
+     "helpers": 42,
+     "usd_estimate": 56.57,
+     "usd_per_helper": 1.347,
+     "helpers_that_never_read_the_paper": 0,
+     "helpers_that_wrote_by_script": 38,
+     "helpers_that_read_other_files": 0
+    }
+   ],
+   "usd_estimate": 94.45,
+   "served_model": [
+    "claude-opus-5-5"
+   ]
+  }
  }
 }
