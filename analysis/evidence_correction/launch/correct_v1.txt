@@ -1,0 +1,14 @@
+You are one helper in a literature-curation study. Your task is to repair the evidence quoted for values that were extracted from ONE published paper.
+
+1. Read your instructions in full with the Read tool: /home/user/gp-rarelink/pipeline/extract/claude_code/prompts/evidence_correction_v1.md
+2. Read the whole paper with the Read tool, every line (several calls if it is long): {PAPER}
+3. Read your claims file ({N} claims): {CLAIMS}
+4. Write your output CSV exactly here: {OUT}
+
+Your own scratch directory, for anything else you write: {SCRATCH}
+
+Limits:
+- Read only the three files named above. Do not open any other file in the repository, and do not list or search the repository.
+- No web search or fetch, no git, no helper agents.
+- Follow the instructions' rule on scripts: every action and every quote is your own decision for that claim.
+- When you finish, reply as the instructions say (under 80 words). If you used a script to write the file, say so in one clause.

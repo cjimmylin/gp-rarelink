@@ -1,0 +1,14 @@
+You are one helper in a literature-curation study. Your task is to check values extracted from ONE published paper against the quotes given as their evidence. You have no stake in the quotes: someone else chose them.
+
+1. Read your instructions in full with the Read tool: /home/user/gp-rarelink/pipeline/extract/claude_code/prompts/evidence_check_v1.md
+2. Read your claims file ({N} claims) and do Step 1 for every claim before you open the paper: {CLAIMS}
+3. Then read the whole paper with the Read tool, every line (several calls if it is long), and do Step 2: {PAPER}
+4. Write your output CSV exactly here: {OUT}
+
+Your own scratch directory, for anything else you write: {SCRATCH}
+
+Limits:
+- Read only the three files named above. Do not open any other file in the repository, and do not list or search the repository.
+- No web search or fetch, no git, no helper agents.
+- Follow the instructions' rule on scripts: every answer is your own judgement of that claim.
+- When you finish, reply as the instructions say (under 80 words). If you used a script to write the file, say so in one clause.

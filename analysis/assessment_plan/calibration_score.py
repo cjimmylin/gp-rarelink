@@ -112,10 +112,12 @@ def score(reference: dict[str, str], labels: dict[str, dict[str, str]], capped: 
     out["pairs"] = {f"{a}-{b}": sum((labels[a][c] != "supported") == (labels[b][c] != "supported") for c in reference)
                     for a, b in combinations(done, 2)}
     if len(done) >= 3:
-        out["majority_of_the_finished_raters_vs_reference"] = {
-            "claims": len(reference),
-            "agrees": sum((sum(labels[r][c] != "supported" for r in done) * 2 > len(done)) == (reference[c] == "unsupported") for c in reference),
-            "ties": sum(sum(labels[r][c] != "supported" for r in done) * 2 == len(done) for c in reference)}
+        votes = {c: sum(labels[r][c] != "supported" for r in done) for c in reference}
+        tie = {c: votes[c] * 2 == len(done) for c in reference}
+        agree = {c: not tie[c] and (votes[c] * 2 > len(done)) == (reference[c] == "unsupported") for c in reference}
+        out["majority_of_the_finished_raters_vs_reference"] = {      # a tie is neither agreement nor disagreement
+            "claims": len(reference), "agrees": sum(agree.values()), "ties": sum(tie.values()),
+            "disagrees": sum(1 for c in reference if not tie[c] and not agree[c])}
     return out
 
 
@@ -124,13 +126,16 @@ def main() -> int:
     ap.add_argument("--date", required=True)
     a = ap.parse_args()
     reference = json.loads((PRIV / "calibration_set/reference.json").read_text())
-    rule = json.loads((PRIV / "set_rule.json").read_text())
+    rule_file = PRIV / "set_rule.json"
+    rule = json.loads(rule_file.read_text()) if rule_file.exists() else None
     field = {}
     for f in sorted(PRIV.glob("audit_candidates*/sample.csv")):
         import csv
         for r in csv.DictReader(f.open(newline="")):
             field[r["item_id"]] = r["field"]
-    capped = {c for c in reference if field[c] == rule["cap_field"]}
+    # Without the private rule file or the candidates' fields (e.g. in a new container), the capped-kind
+    # breakdown is left out; the floor and every other count are unchanged.
+    capped = {c for c in reference if field.get(c) == rule["cap_field"]} if rule and all(c in field for c in reference) else None
     earlier = [json.loads(p.read_text()) for p in (PRIV / "superseded_first_set/calibration_set/reference.json", PRIV / "calibration_set_amendment1/reference.json") if p.exists()]
     common = set(reference).intersection(*[set(e) for e in earlier]) if earlier else None
     labels, times, missing = {}, {}, []

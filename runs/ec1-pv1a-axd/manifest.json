@@ -1,0 +1,169 @@
+{
+ "run_id": "ec1-pv1a-axd",
+ "disease": "axd",
+ "source_run": "pv1a-axd",
+ "decision": "D-56 and D-57 (DECISIONS.md), pre-registration deviations",
+ "manifest_date": "2026-12-21",
+ "repository_commit_when_written": "6ea3d5a81fdcf4e268df1a5ea9ba43ab2fdabd08",
+ "what_this_is": "The source run's values with their evidence corrected: quotes completed so that they show the value and who it is about, or the value withdrawn. No value was newly extracted. The source run is unchanged.",
+ "served_model": [
+  "claude-opus-5-5"
+ ],
+ "served_model_note": "Every helper of the correction round (all runs) reported this model in its transcript.",
+ "files": {
+  "pipeline/extract/claude_code/evidence_correction.py": "9f11249ee49893dd9d6776a52d8962d44e60d41bcb659c599cf852393681f946",
+  "pipeline/extract/claude_code/prompts/evidence_correction_v1.md": "7303d0d1b268de5f8e4e0795b1ce3fb07b2f5db719e9227e8753121f24ccdfe1",
+  "pipeline/extract/claude_code/prompts/evidence_check_v1.md": "873e9dff022eb5861f1910d6d596ab27863af769eb320879a746806e90d25d0f",
+  "analysis/evidence_correction/launch/correct_v1.txt": "ec9cf97e4e7121f0c66a0da5c649d20f162fc3462cab70a2dc03d11b82f6df8c",
+  "analysis/evidence_correction/launch/check_v1.txt": "cd9b569bb944c3e97ef23a7ee7c48b760fb192db5fe8d5c48a5cd4d2ba5de4ac"
+ },
+ "note_on_files": "The two instruction files gained rules while the runs were under way (check rules 1.0 to 1.5; DECISIONS.md, D-56). The hashes are of the files as they stood when this manifest was written.",
+ "check_rules": "evidence_check_v1.md (rules 1.6)",
+ "papers_not_corrected": [],
+ "correction": {
+  "claims_reviewed": 309,
+  "actions": {
+   "keep": 70,
+   "complete": 236,
+   "revise": 0,
+   "withdraw": 3,
+   "kept_original": 0
+  },
+  "withdraw_reasons": {
+   "not_stated": 3
+  },
+  "script_rules": {
+   "rows_removed:publications": 0,
+   "rows_removed:individuals": 0,
+   "rows_removed:variants": 0,
+   "rows_removed:phenotypic_features": 0,
+   "rows_removed:phenotype_checklist": 0
+  },
+  "quote_chars_median": {
+   "before": 67,
+   "after": 209
+  },
+  "rejected_in_last_round": 0,
+  "missing_in_last_round": 0
+ },
+ "check": {
+  "judged": 306,
+  "verdicts": {
+   "not_judged": 472,
+   "supported": 306
+  },
+  "not_supported": {
+   "k": 0,
+   "n": 306,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.011983
+   ]
+  },
+  "unsupported_or_not_found": {
+   "k": 0,
+   "n": 306,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.011983
+   ]
+  },
+  "who_not_shown": {
+   "k": 0,
+   "n": 306,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.011983
+   ]
+  },
+  "value_not_shown": {
+   "k": 0,
+   "n": 306,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.011983
+   ]
+  },
+  "misleading_in_paper": {
+   "k": 0,
+   "n": 306,
+   "share": 0.0,
+   "ci95": [
+    0.0,
+    0.011983
+   ]
+  },
+  "missing": 0,
+  "note": "These shares are the check's own reading, not an error rate; the human audit measures that."
+ },
+ "consistency": {
+  "first_reading": {
+   "run_id": "ec1-pv1a-axd",
+   "groups_judged": 193,
+   "split_groups": 0,
+   "split_with_same_shared_quotes": 0,
+   "claims_on_the_supported_side_of_those": 0
+  },
+  "final": {
+   "run_id": "ec1-pv1a-axd",
+   "groups_judged": 192,
+   "split_groups": 0,
+   "split_with_same_shared_quotes": 0,
+   "claims_on_the_supported_side_of_those": 0
+  }
+ },
+ "helpers": {
+  "stages": [
+   {
+    "disease": "axd",
+    "run": "pv1a",
+    "stage": "check",
+    "helpers": 3,
+    "usd_estimate": 3.2,
+    "usd_per_helper": 1.068,
+    "helpers_that_never_read_the_paper": 0,
+    "helpers_that_wrote_by_script": 3,
+    "helpers_that_read_other_files": 0
+   },
+   {
+    "disease": "axd",
+    "run": "pv1a",
+    "stage": "correct",
+    "helpers": 3,
+    "usd_estimate": 3.29,
+    "usd_per_helper": 1.096,
+    "helpers_that_never_read_the_paper": 0,
+    "helpers_that_wrote_by_script": 3,
+    "helpers_that_read_other_files": 0
+   }
+  ],
+  "usd_estimate": 6.49,
+  "note": "Estimated from helper transcripts with the weights in helper_costs.py; not a billing figure."
+ },
+ "d57_round": {
+  "what": "One more round after Jimmy's answers of 2026-12-15: every claim the check had failed and that had not had a repair went back once, and withdrawals for two reasons that rules 1.6 changed were looked at again; the claims that came back with evidence were checked again.",
+  "helpers": {
+   "stages": [
+    {
+     "disease": "axd",
+     "run": "pv1a",
+     "stage": "correct_r12",
+     "helpers": 2,
+     "usd_estimate": 1.62,
+     "usd_per_helper": 0.808,
+     "helpers_that_never_read_the_paper": 0,
+     "helpers_that_wrote_by_script": 2,
+     "helpers_that_read_other_files": 0
+    }
+   ],
+   "usd_estimate": 1.62,
+   "served_model": [
+    "claude-opus-5-5"
+   ]
+  }
+ }
+}

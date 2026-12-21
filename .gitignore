@@ -118,3 +118,20 @@ adjudication/majeed/o3/triage.csv
 # The public repository holds the gatekeeper verdicts, so the item lists would give the answers away.
 adjudication/calibration/private/
 reports/paper_v4/run_po1/review/pages_format*/
+
+# D-56 corrected runs: files that carry quotes are staged per paper by
+# analysis/evidence_correction/public_files.py (open licence only; D-51, D-16)
+data/extracted/*/ec1-*/per_paper/
+data/extracted/*/ec1-*/evidence_correction/
+data/extracted/*/ec1-*/claims.csv
+data/extracted/*/ec1-*/phenopackets/
+# helpers write these one by one while a run is in flight; they are committed with `git add -f` at each merge
+data/extracted/*/ec1-*/evidence_check_v1/
+
+# Audit of the corrected runs (D-56, D-57): the sample, its key and the seed stay private until rating ends;
+# only their sha256 is committed (adjudication/audit_d57/commitment_*.json).
+adjudication/audit_d57/private/
+
+# Corrected runs as primary (D-57): gap-candidate files that carry quotes stay local (D-51).
+analysis/corrected_primary/*/o3_*/candidates.csv
+analysis/corrected_primary/*/o3_*/evidence_rows.jsonl
