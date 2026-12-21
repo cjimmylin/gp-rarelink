@@ -32,6 +32,24 @@ Feature phrases in the corrected runs that the registered runs did not have: 1 r
 
 The registered records leave out the claims gatekeeper v4 did not judge supported; the corrected records leave out the claims the independent check did not judge supported, and withdrawn values are simply absent. Person matching uses the same rules on the same identity fields, so the number of records changes only where a correction touched those fields.
 
+**Free-copy runs (D-47 addendum), corrected and source run:**
+
+| Run | Phenopackets (schema-valid), corrected / source | Features observed | Features excluded | Genomic interpretations | Claims left out by the verdict |
+|---|---|---|---|---|---|
+| Tangier disease, batch 1 | 63 (63) / 63 (63) | 178 / 165 | 53 / 49 | 5 / 5 | 4 / 120 |
+| LAD-I, batch 1 | 28 (28) / 28 (28) | 147 / 146 | 13 / 13 | 19 / 18 | 2 / 34 |
+| SSADH deficiency, batch 1 | 14 (14) / 14 (14) | 87 / 84 | 1 / 1 | 0 / 0 | 1 / 25 |
+| Alexander disease, batch 1 | 7 (7) / 7 (7) | 72 / 70 | 17 / 17 | 3 / 3 | 0 / 8 |
+| A20 haploinsufficiency, batch 1 | 3 (3) / 3 (3) | 7 / 7 | 0 / 0 | 1 / 1 | 0 / 0 |
+| Tangier disease, batch 2 | 91 (91) / 91 (91) | 310 / 302 | 137 / 131 | 31 / 25 | 1 / 140 |
+| LAD-I, batch 2 | 41 (41) / 41 (41) | 135 / 134 | 22 / 22 | 15 / 7 | 3 / 34 |
+| SSADH deficiency, batch 2 | 87 (87) / 87 (87) | 312 / 312 | 60 / 59 | 19 / 13 | 0 / 44 |
+| Alexander disease, batch 2 | 196 (196) / 196 (196) | 1004 / 1002 | 242 / 225 | 109 / 112 | 16 / 207 |
+| A20 haploinsufficiency, batch 2 | 9 (9) / 9 (9) | 26 / 24 | 15 / 15 | 5 / 5 | 0 / 19 |
+| Danon disease, batch 2 | 22 (22) / 22 (22) | 200 / 196 | 39 / 39 | 10 / 8 | 2 / 31 |
+
+These runs are an addendum to the registered corpus; their concordance and gap candidates were not computed here.
+
 ## 3. Concordance with ClinVar (O2)
 
 Three columns per measure: the registered run as reported (snapshot 2026-10-19); the registered run on the new snapshot (2026-12-21); the corrected run on the new snapshot. Counts are k/n.
@@ -112,5 +130,5 @@ The allele-by-allele table is `analysis/corrected_primary/2026-12-21/candidate_c
 
 - The corrected output was produced after the registered results, the calibration labels and the first correction round were seen. It is not a pre-registered test of the frozen pipeline; the registered columns are.
 - The new snapshot is a later ClinVar release than the registered one. A difference between "as reported" and "new snapshot" for the registered run is ClinVar changing (and, for Danon disease, the D-43 re-normalization, which the reported concordance file predates), not the pipeline.
-- The free-copy runs (D-47) have corrected records too, but they are an addendum and are not in these tables.
+- The free-copy runs (D-47) have corrected records (section 2), but no concordance or gap candidates were computed for them.
 - The OMIM holdout (D-42), completeness against catalogue papers and the bias arm were not recomputed from the corrected runs.

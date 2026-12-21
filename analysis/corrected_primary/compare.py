@@ -188,6 +188,26 @@ def main():
       "independent check did not judge supported, and withdrawn values are simply absent. Person matching uses the same rules on the same "
       "identity fields, so the number of records changes only where a correction touched those fields.")
     w("")
+    w("**Free-copy runs (D-47 addendum), corrected and source run:**")
+    w("")
+    w("| Run | Phenopackets (schema-valid), corrected / source | Features observed | Features excluded | Genomic interpretations | Claims left out by the verdict |")
+    w("|---|---|---|---|---|---|")
+    free = {}
+    for b_ in ("pv1a", "pv1a2"):
+        for d in D:
+            cor, src = ROOT / f"data/extracted/{d}/ec1-{b_}-{d}", ROOT / f"data/extracted/{d}/{b_}-{d}"
+            if not (cor / "validation_report.json").exists():
+                continue
+            c, s_ = ({k: (0 if v is None and k.startswith(("features_", "genomic_")) else v) for k, v in stage4(x).items()} for x in (cor, src))
+            free[f"ec1-{b_}-{d}"] = {"corrected": c, "source": s_}
+            w(f"| {NAMES[d]}, batch {'1' if b_ == 'pv1a' else '2'} | {c['phenopackets']} ({c['schema_valid']}) / {s_['phenopackets']} ({s_['schema_valid']}) | "
+              f"{c['features_observed']} / {s_['features_observed']} | {c['features_excluded']} / {s_['features_excluded']} | "
+              f"{c['genomic_interpretations']} / {s_['genomic_interpretations']} | {c['claims_left_out_by_verdict']} / {s_['claims_left_out_by_verdict']} |")
+    res["free_copy_runs_stage4"] = free
+    (O / "comparison.json").write_text(json.dumps(res, indent=1) + "\n")
+    w("")
+    w("These runs are an addendum to the registered corpus; their concordance and gap candidates were not computed here.")
+    w("")
     w("## 3. Concordance with ClinVar (O2)")
     w("")
     w(f"Three columns per measure: the registered run as reported (snapshot {snap_rep}); the registered run on the new snapshot ({snap_new}); "
@@ -234,7 +254,7 @@ def main():
       "not a pre-registered test of the frozen pipeline; the registered columns are.")
     w(f"- The new snapshot is a later ClinVar release than the registered one. A difference between \"as reported\" and \"new snapshot\" for "
       "the registered run is ClinVar changing (and, for Danon disease, the D-43 re-normalization, which the reported concordance file predates), not the pipeline.")
-    w("- The free-copy runs (D-47) have corrected records too, but they are an addendum and are not in these tables.")
+    w("- The free-copy runs (D-47) have corrected records (section 2), but no concordance or gap candidates were computed for them.")
     w("- The OMIM holdout (D-42), completeness against catalogue papers and the bias arm were not recomputed from the corrected runs.")
     (ROOT / f"reports/corrected_runs_primary_{a.date}.md").write_text("\n".join(L) + "\n")
     print(json.dumps({"candidate_changes": res["candidate_changes"], "gap_candidates": dict(tg)}, indent=1))
