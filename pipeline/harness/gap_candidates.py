@@ -87,7 +87,7 @@ def cited_pmids(snap: Path, gene: str, disease: str, run_pmids: set[str]) -> set
     return {p for p in run_pmids if p in cites or "clinvar_citations" in (lit.get(p, {}).get("seed_sources") or "")}
 
 
-def one(disease: str, snap: Path, prefix: str = "pv1") -> tuple[dict, list[dict], list[dict], list[dict], list[dict]]:
+def one(disease: str, snap: Path, prefix: str = "pv1", verdict_file: str = "gatekeeper_v4.csv") -> tuple[dict, list[dict], list[dict], list[dict], list[dict]]:
     cfg = json.loads(Path(f"configs/stage4/{disease}.json").read_text())
     gene = cfg["gene"]
     run = Path(f"data/extracted/{disease}/{prefix}-{disease}")
@@ -95,7 +95,7 @@ def one(disease: str, snap: Path, prefix: str = "pv1") -> tuple[dict, list[dict]
     cv = clinvar_by_vcf(snap, gene)
     cited = cited_pmids(snap, gene, disease, run_pmids)
     norm = {r["variant_key"]: r for r in csv.DictReader((run / "variants_normalized.csv").open())}
-    verdict = {(r["pmid"], int(r["row"]), r["field"]): r for r in csv.DictReader((run / "gatekeeper_v4.csv").open()) if r["table"] == "variants"}
+    verdict = {(r["pmid"], int(r["row"]), r["field"]): r for r in csv.DictReader((run / verdict_file).open()) if r["table"] == "variants"}
     identity = {(r["pmid"], r["individual_label_in_paper"]): r["identity"] for r in csv.DictReader((run / "individuals_reconciled.csv").open())}
     reviews = {r["pmid"] for r in csv.DictReader((Path("data/literature") / disease / "manifest.csv").open())
                if "review" in (r.get("study_type") or "") or "review" in (r.get("fulltext_study_type") or "")}
@@ -198,6 +198,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--snapshot", required=True)
     ap.add_argument("--diseases", nargs="*", default=DISEASES)
     ap.add_argument("--run-prefix", default="pv1", help="score data/extracted/<d>/<prefix>-<d> (default pv1; added 2026-11-15 for pv1s-majeed)")
+    ap.add_argument("--verdict-file", default="gatekeeper_v4.csv", help="the merged verdict file under each run folder (default gatekeeper_v4.csv; the corrected runs of D-56/D-57 use evidence_check_v1.csv, where the independent check stands in the gatekeeper's place)")
     ap.add_argument("--out", default=str(OUT), help="output folder (default adjudication/o3_gaps; use another folder for any non-registered run; the extension uses adjudication/o3_gaps_ext)")
     args = ap.parse_args(argv)
     OUT = Path(args.out)
@@ -206,7 +207,7 @@ def main(argv: list[str] | None = None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     S, C, R, F, E = [], [], [], [], []
     for d in args.diseases:
-        s, c, r, f, e = one(d, snap, args.run_prefix)
+        s, c, r, f, e = one(d, snap, args.run_prefix, args.verdict_file)
         S.append(s); C += c; R += r; F += f; E += e
     write_csv(out / "candidates.csv", C)
     write_csv(out / "reclassification_candidates.csv", R)
@@ -216,7 +217,7 @@ def main(argv: list[str] | None = None) -> int:
             fh.write(json.dumps(e, ensure_ascii=False) + "\n")
     today = datetime.now(UTC).date().isoformat()
     snap_date = snap.name
-    meta = {"date": today, "snapshot": snap_date, "run_ids": [f"{args.run_prefix}-{d}" for d in args.diseases], "gatekeeper": "gatekeeper_v4.csv",
+    meta = {"date": today, "snapshot": snap_date, "run_ids": [f"{args.run_prefix}-{d}" for d in args.diseases], "gatekeeper": args.verdict_file,
             "omim": "not checked: no OMIM access (D-12)", "diseases": S,
             "totals": {k: sum(s[k] for s in S) for k in ("tier1_alleles", "absent_from_clinvar_before_gatekeeper", "gap_candidates",
                                                             "absent_but_every_row_failed_gatekeeper", "gap_candidates_only_from_reviews", "reclassification_candidates",
